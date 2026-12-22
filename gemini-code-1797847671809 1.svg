@@ -1,0 +1,48 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_2290_37)">
+<path d="M1920 0H0V1080H1920V0Z" fill="url(#paint0_linear_2290_37)"/>
+<path d="M1920 0H0V1080H1920V0Z" fill="url(#paint1_radial_2290_37)"/>
+<path d="M1920 0H0V1080H1920V0Z" fill="url(#paint2_radial_2290_37)"/>
+<path d="M1920 0H0V1080H1920V0Z" fill="url(#paint3_radial_2290_37)"/>
+<path d="M1920 0H0V1080H1920V0Z" fill="url(#paint4_radial_2290_37)"/>
+<path d="M1920 0H0V1080H1920V0Z" fill="url(#paint5_radial_2290_37)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_2290_37" x1="0" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2E39B0"/>
+<stop offset="0.42" stop-color="#0A3EC8"/>
+<stop offset="0.72" stop-color="#0444D0"/>
+<stop offset="1" stop-color="#0B2A9C"/>
+</linearGradient>
+<radialGradient id="paint1_radial_2290_37" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(110 80) rotate(18) scale(820 560)">
+<stop stop-color="#454EC7" stop-opacity="0.82"/>
+<stop offset="0.48" stop-color="#2A36AE" stop-opacity="0.35"/>
+<stop offset="1" stop-color="#142BA8" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint2_radial_2290_37" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(860 30) scale(760 590)">
+<stop stop-color="#00A5E6" stop-opacity="0.98"/>
+<stop offset="0.28" stop-color="#0089DE" stop-opacity="0.72"/>
+<stop offset="0.6" stop-color="#005CD6" stop-opacity="0.28"/>
+<stop offset="1" stop-color="#0042CC" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint3_radial_2290_37" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1510 1040) scale(680 560)">
+<stop stop-color="#00B6EC" stop-opacity="0.98"/>
+<stop offset="0.32" stop-color="#0090E2" stop-opacity="0.7"/>
+<stop offset="0.65" stop-color="#0062D8" stop-opacity="0.26"/>
+<stop offset="1" stop-color="#0040CB" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint4_radial_2290_37" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 1000) scale(820 560)">
+<stop stop-color="#061A6D" stop-opacity="0.75"/>
+<stop offset="0.55" stop-color="#0C278D" stop-opacity="0.28"/>
+<stop offset="1" stop-color="#0A35BD" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint5_radial_2290_37" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1880 280) scale(640 620)">
+<stop stop-color="#1E2690" stop-opacity="0.78"/>
+<stop offset="0.55" stop-color="#112B9E" stop-opacity="0.28"/>
+<stop offset="1" stop-color="#0838C4" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="clip0_2290_37">
+<rect width="1920" height="1080" fill="white"/>
+</clipPath>
+</defs>
+</svg>
