@@ -16,8 +16,8 @@
       title: "Reveal the Prima Core",
       script:
         "“The dot is the Prima Core. It is the constant element that will appear in every Prima product logo—a visual expression of our shared foundation and identity.”",
-      cue: "Hold on the highlighted dot, then scroll to assemble the arcs and reveal the complete Prima logo.",
-      stops: [0.12, 0.42, 0.92],
+      cue: "Follow the clockwise chase around the fixed Prima Core, then advance to the symbol breakdown.",
+      stops: [0.12],
     },
     {
       id: 3,
@@ -64,7 +64,7 @@
       title: "Present the shared visual language",
       script:
         "“The identity extends beyond the logo. Colour, shapes derived from the symbols, and Gilroy typography create a consistent visual language across brand communications and product experiences.”",
-      cue: "Move cleanly across Colour palette → Symbols on colour → Brand shapes → Gilroy typography.",
+      cue: "Show the palette, symbols, shapes, and type. Open Choose a direction. Compare the Projects screen in Prima Neon and Daylight Cobalt, then ask which direction the client wants to develop.",
       stops: [0.12, 0.38, 0.64, 0.88],
     },
     {
@@ -300,6 +300,8 @@
   // Keyboard navigation (instant jump on number keys; step on arrows/Space; N/F/C/Esc)
   window.addEventListener("keydown", (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (viewer.open || comparison.open) return;
+    if (e.key === " " && e.target.closest?.("button")) return;
     const tag = e.target?.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA") return;
 
@@ -361,17 +363,6 @@
     el.style.setProperty("--s1-cue", String(1 - range(p, 0.08, 0.25)));
   }
 
-  function updateScene2(el, p) {
-    // Discrete GPU-composited choreography states so CSS transitions never fight scroll frames:
-    // State 0 (p < 0.22): Complete enlarged Prima symbol centered
-    // State 1 (.is-core, 0.22 <= p < 0.58): Surrounding arcs drift & dim; Prima Core spotlight + copy
-    // State 2 (.is-assembled, p >= 0.58): Staggered clockwise arc lock-in → symbol glides left → Prima wordmark reveals
-    const isCore = p >= 0.22 && p < 0.58;
-    const isAssembled = p >= 0.58;
-    el.classList.toggle("is-core", isCore);
-    el.classList.toggle("is-assembled", isAssembled);
-  }
-
   function updateBreakdown(items, finale, p, turbineEl) {
     let activeStep = 0;
     if (p < 0.24) activeStep = 0;
@@ -404,6 +395,15 @@
     el.classList.toggle("is-cloud", p >= 0.56);
   }
 
+  const loaderButtons = document.querySelectorAll("[data-loader]");
+  const loaderItems = document.querySelectorAll(".loader-item");
+  function showLoader(index) {
+    loaderItems.forEach((item, i) => { item.hidden = i !== index; });
+    loaderButtons.forEach(button => button.setAttribute("aria-pressed", String(Number(button.dataset.loader) === index)));
+  }
+  loaderButtons.forEach(button => button.addEventListener("click", () => showLoader(Number(button.dataset.loader))));
+  showLoader(0);
+
   function updateScene7(p) {
     let m = 0;
     if (p < 0.20) m = 0;
@@ -412,7 +412,10 @@
     else if (p < 0.80) m = 3;
     else m = 4;
 
-    s7Panels.forEach((panel, i) => panel.classList.toggle("is-active", i === m));
+    s7Panels.forEach((panel, i) => {
+      panel.classList.toggle("is-active", i === m);
+      panel.inert = i !== m;
+    });
     s7Pills.forEach((pill, i) => pill.classList.toggle("is-active", i === m));
   }
 
@@ -462,9 +465,6 @@
         case 0:
           updateScene1(track, p);
           break;
-        case 1:
-          updateScene2(track, p);
-          break;
         case 2:
           updateBreakdown(s3Items, s3Finale, p, s3TurbineVisual);
           break;
@@ -489,6 +489,9 @@
       }
     });
 
+    tracks[0].classList.toggle("opening-visible", currentIdx === 0);
+    tracks[1].classList.toggle("core-visible", currentIdx === 1);
+    tracks[6].classList.toggle("application-visible", currentIdx === 6);
     updateHUD(currentIdx);
     setShapesMotion(currentIdx === 7 && s8ActiveMoment === 2);
   }
@@ -569,6 +572,32 @@
         "White & light UI · #16A34A companion",
         "Steps to optical emerald on white (or seat #CBFF4D in a dark badge)",
       ],
+      webapp: {
+        railWordmark: "#FFFFFF",
+        railLogoBlue: "#4D91FF",
+        divider: "#E6EDF8",
+        sectionFill: "#F2F6FC",
+        mutedText: "#536181",
+        bodyText: "#303D62",
+        accountInk: "#FFFFFF",
+        ink: "#090E3E",
+        sidebarBg: "#090E3E",
+        sidebarLine: "#19225C",
+        inputBg: "#121A54",
+        inputBorder: "#242E6E",
+        activePill: "#1A2B6E",
+        core: "#CBFF4D",
+        accentCyan: "#53CCF2",
+        primary: "#2E6BE0",
+        blockSecondary: "#1E2B6D",
+        blockTertiary: "#1F8A4C",
+        logoPrimary: "#1B7BFF",
+        logoCyan: "#00D8FF",
+        sidebarIcon: "#8A99C4",
+        sidebarMuted: "#9AA6CC",
+        sidebarLabel: "#CBD4EC",
+        chipBg: "#EAF0FA",
+      },
     },
     daylight: {
       swatches: {
@@ -585,6 +614,32 @@
         "White & Ice canvas · #FF6430 Core",
         "3.1:1 graphic contrast — engineered for daylight-first UI",
       ],
+      webapp: {
+        railWordmark: "#142039",
+        railLogoBlue: "#0055D8",
+        divider: "#D6E1EF",
+        sectionFill: "#F1F5FB",
+        mutedText: "#536276",
+        bodyText: "#29394F",
+        accountInk: "#142039",
+        ink: "#16191B",
+        sidebarBg: "#EFF4FB",
+        sidebarLine: "#CBD8E7",
+        inputBg: "#FFFFFF",
+        inputBorder: "#C4D1E1",
+        activePill: "#0055FF",
+        core: "#FF6430",
+        accentCyan: "#FFFFFF",
+        primary: "#0055FF",
+        blockSecondary: "#16191B",
+        blockTertiary: "#EA580C",
+        logoPrimary: "#0055FF",
+        logoCyan: "#007CAB",
+        sidebarIcon: "#526780",
+        sidebarMuted: "#51647B",
+        sidebarLabel: "#2B405B",
+        chipBg: "#EEF4FD",
+      },
     },
     carbon: {
       swatches: {
@@ -601,33 +656,253 @@
         "White & light UI · #16A34A companion",
         "Steps to optical emerald on white (or dark-backed #CBFF4D pill)",
       ],
-    },
-    forest: {
-      swatches: {
-        white: ["#ECECE4", "R236 G236 B228", "Warm Paper · Surface"],
-        cyan: ["#22C55E", "R34 G197 B94", "Fresh Sage · Motion"],
-        navy: ["#141A17", "R20 G26 B23", "Forest Ink · Typography"],
-        green: ["#E85D2A", "R232 G93 B42", "Terracotta · Prima Core"],
-        blue: ["#0F6E4A", "R15 G110 B74", "Forest Emerald · Primary"],
+      webapp: {
+        railWordmark: "#F5F5F2",
+        railLogoBlue: "#2FC3AE",
+        divider: "#D4DFDC",
+        sectionFill: "#F0F5F3",
+        mutedText: "#52645E",
+        bodyText: "#253E36",
+        accountInk: "#FFFFFF",
+        ink: "#111315",
+        sidebarBg: "#111315",
+        sidebarLine: "#23272D",
+        inputBg: "#1A1D21",
+        inputBorder: "#2D3239",
+        activePill: "#134E4A",
+        core: "#CBFF4D",
+        accentCyan: "#2DD4BF",
+        primary: "#087569",
+        blockSecondary: "#1F2937",
+        blockTertiary: "#15803D",
+        logoPrimary: "#0D9488",
+        logoCyan: "#2DD4BF",
+        sidebarIcon: "#9CA3AF",
+        sidebarMuted: "#9CA3AF",
+        sidebarLabel: "#E5E7EB",
+        chipBg: "#E6F7F5",
       },
-      stops: ["#E85D2A", "#22C55E", "#0F6E4A", "#141A17"],
+    },
+    iris: {
+      swatches: {
+        white: ["#F1EFF9", "R241 G239 B249", "Iris Mist · Surface"],
+        cyan: ["#8B7BFF", "R139 G123 B255", "Periwinkle · Motion"],
+        navy: ["#141126", "R20 G17 B38", "Deep Plum Ink · Anchor"],
+        green: ["#00B87C", "R0 G184 B124", "Vivid Mint · Prima Core"],
+        blue: ["#5B3DF5", "R91 G61 B245", "Electric Iris · Primary"],
+      },
+      stops: ["#00B87C", "#8B7BFF", "#5B3DF5", "#141126"],
       coreRule: [
-        "Dark Forest badges · #E85D2A",
-        "5.4:1 contrast on Forest Ink #141A17",
-        "Warm Paper canvas · #E85D2A Core",
-        "3.5:1 graphic contrast — calm, trustworthy non-blue ERP",
+        "Deep Plum badges · #2EE6A6",
+        "12.9:1 contrast on Deep Plum #141126",
+        "Warm Alabaster UI · #00B87C Core",
+        "3.1:1+ graphic contrast — flagship modern product palette",
       ],
+      webapp: {
+        railWordmark: "#301D60",
+        railLogoBlue: "#6242C4",
+        divider: "#DED9EA",
+        sectionFill: "#F5F2F9",
+        mutedText: "#645873",
+        bodyText: "#40324E",
+        accountInk: "#301D60",
+        ink: "#141126",
+        sidebarBg: "#F2EFF9",
+        sidebarLine: "#D9D1E7",
+        inputBg: "#FFFDFF",
+        inputBorder: "#D2C9E3",
+        activePill: "#36257D",
+        core: "#2EE6A6",
+        accentCyan: "#A78BFA",
+        primary: "#5B3DF5",
+        blockSecondary: "#2E2163",
+        blockTertiary: "#008F61",
+        logoPrimary: "#5B3DF5",
+        logoCyan: "#7961C1",
+        sidebarIcon: "#6A5888",
+        sidebarMuted: "#635475",
+        sidebarLabel: "#49385F",
+        chipBg: "#F1EFF9",
+      },
     },
   };
 
-  const THEME_ORDER = ["neon", "daylight", "carbon", "forest"];
+  const THEME_ORDER = ["neon", "daylight", "carbon", "iris"];
   const themeBtns = Array.from(document.querySelectorAll(".theme-btn"));
   const ccrDarkTitle = document.getElementById("ccr-dark-title");
   const ccrDarkSub = document.getElementById("ccr-dark-sub");
   const ccrLightTitle = document.getElementById("ccr-light-title");
   const ccrLightSub = document.getElementById("ccr-light-sub");
 
-  function applyTheme(name, persist = true) {
+  const viewer = document.querySelector("#app-viewer");
+  const viewerArt = document.querySelector("#viewer-art");
+  const screenSelect = document.querySelector("#viewer-screen");
+  const themeSelect = document.querySelector("#viewer-theme");
+  mockScreenTabs.forEach((tab, index) => screenSelect.add(new Option(tab.textContent, index)));
+  themeBtns.forEach(button => themeSelect.add(new Option(button.textContent.trim(), button.dataset.themeChoice)));
+
+  function syncViewerScreen() {
+    const tab = mockScreenTabs.find(tab => tab.classList.contains("is-active"));
+    screenSelect.value = mockScreenTabs.indexOf(tab);
+    viewerArt.setAttribute("data", tab.dataset.src);
+    viewerArt.setAttribute("aria-label", tab.dataset.label);
+  }
+
+  document.querySelector("#expand-app").addEventListener("click", () => {
+    syncViewerScreen();
+    viewer.showModal();
+    viewer.querySelector(".viewer-shell").requestFullscreen?.().catch(() => {});
+  });
+  document.querySelector("#close-viewer").addEventListener("click", () => viewer.close());
+  viewer.addEventListener("close", () => {
+    if (document.fullscreenElement === viewer.firstElementChild) document.exitFullscreen().catch(() => {});
+  });
+  screenSelect.addEventListener("change", () => {
+    mockScreenTabs[Number(screenSelect.value)].click();
+    syncViewerScreen();
+  });
+  themeSelect.addEventListener("change", () => applyTheme(themeSelect.value));
+  viewerArt.addEventListener("load", () => themeWebappSvg(document.body.dataset.theme, viewerArt));
+
+  function fitLaptopScreen() {
+    const svg = mockWebappObj.contentDocument?.documentElement;
+    const width = mockWebappObj.clientWidth;
+    if (!svg?.viewBox || !width || !mockWebappObj.clientHeight) return;
+    const sourceWidth = Number(svg.getAttribute("width"));
+    const sourceHeight = Number(svg.getAttribute("height"));
+    const height = Math.max(sourceHeight, sourceWidth * mockWebappObj.clientHeight / width);
+    const artwork = svg.querySelector("g[clip-path]");
+    const rail = artwork?.querySelector('path[d^="M0 0H232V"][fill="#090E3E"]');
+    if (!rail) return;
+
+    svg.setAttribute("viewBox", `0 0 ${sourceWidth} ${height}`);
+    svg.setAttribute("preserveAspectRatio", "xMinYMin meet");
+    svg.style.background = "white";
+    svg.querySelector("clipPath[id^='clip0_'] rect")?.setAttribute("height", height);
+    rail.setAttribute("transform", `scale(1 ${height / sourceHeight})`);
+
+    // Keep the account controls at the foot of the taller canvas.
+    let footer = artwork.querySelector(".laptop-account");
+    if (!footer) {
+      const items = [...artwork.children].filter(el => {
+        if (!el.getBBox || el.matches("mask,defs,clipPath")) return false;
+        const box = el.getBBox();
+        return box.width > 0 && box.x < 232 && box.x + box.width <= 233 &&
+          box.y >= sourceHeight - 52 && box.y < sourceHeight;
+      });
+      footer = svg.ownerDocument.createElementNS(svg.namespaceURI, "g");
+      footer.classList.add("laptop-account");
+      artwork.append(footer);
+      footer.append(...items);
+    }
+    footer.setAttribute("transform", `translate(0 ${height - sourceHeight})`);
+  }
+  new ResizeObserver(fitLaptopScreen).observe(mockWebappObj);
+
+  function themeWebappSvg(themeKey, object = mockWebappObj) {
+    if (!mockWebappObj) return;
+    const w = (THEMES[themeKey] || THEMES.neon).webapp;
+    let svgDoc;
+    try {
+      svgDoc = object.contentDocument;
+    } catch (_) {
+      return;
+    }
+    if (!svgDoc || !svgDoc.documentElement) return;
+    let styleEl = svgDoc.getElementById("theme-override");
+    if (!styleEl) {
+      styleEl = svgDoc.createElementNS("http://www.w3.org/2000/svg", "style");
+      styleEl.id = "theme-override";
+      svgDoc.documentElement.appendChild(styleEl);
+    }
+    if (object === mockWebappObj) fitLaptopScreen();
+    const logo = svgDoc.getElementById("primacloud-logo");
+    logo?.setAttribute("transform", "translate(13, 8) scale(.132)");
+    styleEl.textContent = `
+      #primacloud-logo path[fill="white"] { fill: ${w.railWordmark}; }
+      text[x="44.0"][fill="#FFFFFF"] { fill: ${w.accountInk}; }
+      [fill="#DCE3F2"] { fill: ${w.divider}; }
+      [stroke="#DCE3F2"] { stroke: ${w.divider}; }
+      [fill="#F4F6FA"], [fill="#F7F7F8"] { fill: ${w.sectionFill}; }
+      [fill="#5E678A"] { fill: ${w.mutedText}; }
+      [stroke="#5E678A"] { stroke: ${w.mutedText}; }
+      [fill="#3A4369"] { fill: ${w.bodyText}; }
+      [stroke="#3A4369"] { stroke: ${w.bodyText}; }
+      [fill="#090E3E"] { fill: ${w.ink}; }
+      [stroke="#090E3E"] { stroke: ${w.ink}; }
+      path[d^="M0 0H232V"][fill="#090E3E"] { fill: ${w.sidebarBg}; }
+      [fill="#19225C"] { fill: ${w.sidebarLine}; }
+      [fill="#121A54"] { fill: ${w.inputBg}; }
+      [fill="#242E6E"] { fill: ${w.inputBorder}; }
+      [fill="#1A2B6E"] { fill: ${w.activePill}; }
+      rect[fill="#CBFF4D"] { fill: ${w.core}; }
+      [stroke="#53CCF2"] { stroke: ${w.accentCyan}; }
+      [fill="#2E6BE0"] { fill: ${w.primary}; }
+      [fill="#1E2B6D"] { fill: ${w.blockSecondary}; }
+      [fill="#1F8A4C"] { fill: ${w.blockTertiary}; }
+      #primacloud-logo path[stroke="#1B7BFF"] { stroke: ${w.railLogoBlue}; }
+      #primacloud-logo path[stroke="#00D8FF"] { stroke: ${w.logoCyan}; }
+      #primacloud-logo circle[fill="#CBFF4D"] { fill: ${w.core}; }
+      stop[stop-color="#1B7BFF"] { stop-color: ${w.logoPrimary}; }
+      stop[stop-color="#00D8FF"] { stop-color: ${w.logoCyan}; }
+      [stroke="#8A99C4"] { stroke: ${w.sidebarIcon}; }
+      [stroke="#9AA6CC"] { stroke: ${w.sidebarMuted}; }
+      [fill="#9AA6CC"] { fill: ${w.sidebarMuted}; }
+      [fill="#CBD4EC"] { fill: ${w.sidebarLabel}; }
+      [fill="#EAF0FA"] { fill: ${w.chipBg}; }
+    `;
+  }
+
+  if (mockWebappObj) {
+    mockWebappObj.addEventListener("load", () => {
+      themeWebappSvg(document.body.dataset.theme || "neon");
+    });
+  }
+
+  const comparison = document.querySelector("#palette-comparison");
+  for (const button of themeBtns) {
+    const key = button.dataset.themeChoice;
+    const colors = THEMES[key].webapp;
+    const sample = document.querySelector("#palette-sample").content.firstElementChild.cloneNode(true);
+    sample.dataset.palette = key;
+    sample.querySelector("strong").textContent = button.textContent.trim();
+    for (const [token,value] of Object.entries({blue:colors.logoPrimary,cyan:colors.logoCyan,core:colors.core,
+      ink:["neon","carbon"].includes(key) ? "#fff" : colors.ink})) {
+      sample.style.setProperty("--sample-" + token,value);
+    }
+    sample.addEventListener("click", () => { applyTheme(key); comparison.close(); });
+    const card = document.createElement("div");
+    card.className = "direction-card";
+    const screen = document.createElement("object");
+    screen.type = "image/svg+xml";
+    screen.tabIndex = -1;
+    screen.setAttribute("aria-hidden", "true");
+    screen.addEventListener("load", () => themeWebappSvg(key, screen));
+    card.append(sample, screen);
+    comparison.querySelector(".comparison-grid").append(card);
+  }
+  document.querySelector(".compare-toggle").addEventListener("click", () => {
+    comparison.showModal();
+    comparison.querySelectorAll("object:not([data])").forEach(screen => {
+      screen.data = mockScreenTabs[0].dataset.src;
+    });
+  });
+  comparison.querySelectorAll("[data-preview]").forEach(button => {
+    if (button.tagName !== "BUTTON") return;
+    button.addEventListener("click", () => {
+      comparison.querySelector(".comparison-grid").dataset.preview = button.dataset.preview;
+      comparison.querySelectorAll(".comparison-views button").forEach(option =>
+        option.setAttribute("aria-pressed", String(option === button)));
+    });
+  });
+  document.querySelector("#replay-launch").addEventListener("click", () => {
+    document.querySelectorAll(".launch-mark *").forEach(part => part.getAnimations().forEach(animation => {
+      animation.currentTime = 0;
+      animation.play();
+    }));
+  });
+
+  function applyTheme(name) {
     const key = THEMES[name] ? name : "neon";
     document.body.dataset.theme = key;
     const cfg = THEMES[key];
@@ -657,11 +932,16 @@
       btn.setAttribute("aria-pressed", active ? "true" : "false");
     });
 
-    if (persist) {
-      try {
-        window.localStorage.setItem("prima-brand-theme", key);
-      } catch (_) {}
+    themeWebappSvg(key);
+    for (const sample of comparison.querySelectorAll(".palette-sample")) {
+      const selected = sample.dataset.palette === key;
+      sample.setAttribute("aria-pressed", selected);
+      sample.querySelector(".sample-action").textContent = selected ? "Selected" : "Apply palette";
     }
+    themeSelect.value = key;
+    if (viewer.open) themeWebappSvg(key, viewerArt);
+
+
   }
 
   themeBtns.forEach((btn) => {
@@ -671,18 +951,14 @@
   window.addEventListener("keydown", (e) => {
     if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
     if (e.key === "t" || e.key === "T") {
+      if (comparison.open) return;
       const cur = document.body.dataset.theme || "neon";
       const next = THEME_ORDER[(THEME_ORDER.indexOf(cur) + 1) % THEME_ORDER.length];
       applyTheme(next);
     }
   });
 
-  const urlTheme = params.get("theme");
-  let savedTheme = null;
-  try {
-    savedTheme = window.localStorage.getItem("prima-brand-theme");
-  } catch (_) {}
-  applyTheme(urlTheme || savedTheme || "neon", false);
+  applyTheme(params.get("theme") || "neon");
 
   updateHUD(0);
   render();

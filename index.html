@@ -90,12 +90,12 @@
     <!-- ================================================================
          SCENE 2: REVEAL THE PRIMA CORE → LOGO ASSEMBLY REVEAL
          ================================================================ -->
-    <section id="scene-2" class="scene-track scene-2" data-scene="2" data-title="Reveal the Prima Core" data-beats="3" aria-label="Scene 2: Reveal the Prima Core">
+    <section id="scene-2" class="scene-track scene-2" data-scene="2" data-title="Reveal the Prima Core" data-beats="1" aria-label="Scene 2: Reveal the Prima Core">
       <div class="stage">
         <div class="bg-layer bg-deep-radial" aria-hidden="true"></div>
         <div class="frame s2-frame">
           <div class="s2-visual">
-            <svg class="s2-lockup" viewBox="0 0 700 200" role="img" aria-label="Prima symbol highlighting the Prima Core dot, then assembling into the complete Prima logo">
+            <svg class="s2-lockup" viewBox="0 0 200 200" role="img" aria-label="Four arcs highlight clockwise around the stationary Prima Core">
               <g class="s2-symbol-group">
                 <g class="s2-arcs">
                   <use class="s2-arc s2-arc-tr" href="#prima-arc-tr" fill="var(--blue-bright)" />
@@ -105,9 +105,7 @@
                 </g>
                 <use class="s2-core" href="#prima-core-dot" fill="var(--green-core)" />
               </g>
-              <g class="s2-wordmark">
-                <use href="#prima-wordmark" color="var(--wordmark-ink)" />
-              </g>
+
             </svg>
           </div>
           <div class="s2-copy">
@@ -503,7 +501,7 @@
 
             <!-- Moment 1: Desktop application mockup (rebranded real PrimaCloud screens) -->
             <article class="s7-panel" data-moment="1" data-asset-slot="desktop-mockup">
-              <div class="mock-desktop">
+              <div class="product-shot laptop-shot"><div class="laptop-set"><div class="studio-image"></div><div class="mock-desktop">
                 <div class="mock-desktop-bar">
                   <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                   <div class="mock-address">
@@ -527,217 +525,70 @@
                   ></object>
                 </div>
               </div>
-              <div class="mock-screen-tabs" role="tablist" aria-label="PrimaCloud application screens">
+              </div></div><div class="app-controls"><div class="mock-screen-tabs" role="tablist" aria-label="PrimaCloud application screens">
                 <button class="mock-screen-tab is-active" type="button" role="tab" aria-selected="true" data-src="webapp/Projects%20list.svg" data-url="app.primacloud.io/projects" data-label="PrimaCloud Projects screen">Projects</button>
                 <button class="mock-screen-tab" type="button" role="tab" aria-selected="false" data-src="webapp/Time%20%E2%80%93%20Week.svg" data-url="app.primacloud.io/time/week" data-label="PrimaCloud Time Week screen">Time · Week</button>
                 <button class="mock-screen-tab" type="button" role="tab" aria-selected="false" data-src="webapp/Budget.svg" data-url="app.primacloud.io/budget" data-label="PrimaCloud Budget screen">Budget</button>
                 <button class="mock-screen-tab" type="button" role="tab" aria-selected="false" data-src="webapp/Bookings.svg" data-url="app.primacloud.io/bookings" data-label="PrimaCloud Bookings screen">Bookings</button>
                 <button class="mock-screen-tab" type="button" role="tab" aria-selected="false" data-src="webapp/Time%20%E2%80%93%20Day.svg" data-url="app.primacloud.io/time/day" data-label="PrimaCloud Time Day screen">Time · Day</button>
-              </div>
-              <span class="s7-caption">Desktop application: Full logo, brand palette &amp; Gilroy in live ERP chrome</span>
+              </div><button type="button" class="expand-app" id="expand-app" aria-haspopup="dialog"><span aria-hidden="true">⛶</span> View app fullscreen</button></div>
+              
             </article>
 
             <!-- Moment 2: Mobile app screen showcase ("One Platform" hero composition) -->
             <article class="s7-panel" data-moment="2" data-asset-slot="mobile-mockup">
-              <div class="mob-hero-stage">
-                <div class="mob-pill-band" aria-hidden="true">
-                  <span class="mob-pill-word mob-pill-one">One</span>
-                  <span class="mob-pill-spacer"></span>
-                  <span class="mob-pill-word mob-pill-platform">Platform</span>
-                </div>
-
-                <div class="mob-device">
-                  <div class="mob-device-screen">
-                    <div class="mob-app-topbar">
-                      <svg class="mob-app-logo" viewBox="0 0 1226 200" aria-label="PrimaCloud">
+<div class="product-shot phone-shot"><img class="studio-image" src="Artwork/PrimaCloud-Handheld-v01.png" alt="PrimaCloud mobile workspace held in a hand, with the One Platform message behind the phone."/><div class="phone-signature"><svg class="mob-app-logo" viewBox="0 0 1226 200" aria-label="PrimaCloud">
                         <use href="#cloud-arc-top" stroke="var(--cloud-blue)" />
                         <use href="#cloud-arc-left" stroke="var(--cloud-blue)" />
                         <use href="#cloud-arc-right" stroke="var(--cloud-cyan)" />
-                        <use href="#cloud-core-dot" fill="var(--green-core)" />
-                        <use href="#primacloud-wordmark" color="#090E3E" />
-                      </svg>
-                      <svg class="mob-app-menu" viewBox="0 0 24 20" fill="none" aria-hidden="true">
-                        <path d="M2 3h20M2 10h20M2 17h20" stroke="var(--navy)" stroke-width="2.2" stroke-linecap="round" />
-                      </svg>
-                    </div>
-
-                    <div class="mob-app-hero">
-                      <div class="mob-app-headline">Your business.<br />Connected.</div>
-                    </div>
-
-                    <svg class="mob-app-wave" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">
-                      <defs>
-                        <linearGradient id="mob-wave-a" x1="0%" y1="0%" x2="85%" y2="100%">
-                          <stop offset="0%" stop-color="#48D0FA" stop-opacity="0.48" />
-                          <stop offset="48%" stop-color="#8FE8FF" stop-opacity="0.22" />
-                          <stop offset="100%" stop-color="#F7F9FC" stop-opacity="0" />
-                        </linearGradient>
-                        <linearGradient id="mob-wave-b" x1="10%" y1="0%" x2="90%" y2="100%">
-                          <stop offset="0%" stop-color="var(--blue)" stop-opacity="0.24" />
-                          <stop offset="55%" stop-color="#6FE0FF" stop-opacity="0.12" />
-                          <stop offset="100%" stop-color="#F7F9FC" stop-opacity="0" />
-                        </linearGradient>
-                      </defs>
-                      <path d="M0 44 C78 2, 195 -4, 320 14 L320 120 L0 120 Z" fill="url(#mob-wave-a)" />
-                      <path d="M0 78 C95 26, 215 10, 320 26 L320 120 L0 120 Z" fill="url(#mob-wave-b)" />
-                    </svg>
-
-                    <div class="mob-app-features">
-                      <div class="mob-app-feat">
-                        <svg class="mob-feat-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                          <rect x="3" y="16" width="4" height="8" rx="1.5" stroke="var(--navy)" stroke-width="1.6" />
-                          <rect x="10" y="12" width="4" height="12" rx="1.5" stroke="var(--navy)" stroke-width="1.6" />
-                          <rect x="17" y="7" width="4" height="17" rx="1.5" stroke="var(--navy)" stroke-width="1.6" />
-                          <rect x="24" y="4" width="3" height="20" rx="1.5" stroke="var(--navy)" stroke-width="1.6" />
-                        </svg>
-                        <div class="mob-feat-copy">
-                          <strong>Real-time insights</strong>
-                          <span>Make confident decisions.</span>
-                        </div>
-                      </div>
-
-                      <div class="mob-app-feat">
-                        <svg class="mob-feat-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                          <path d="M14 4L24 9.5L14 15L4 9.5L14 4Z" stroke="var(--navy)" stroke-width="1.6" stroke-linejoin="round" />
-                          <path d="M4 14.5L14 20L24 14.5" stroke="var(--navy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                          <path d="M4 19.5L14 25L24 19.5" stroke="var(--navy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                        <div class="mob-feat-copy">
-                          <strong>One connected workspace</strong>
-                          <span>Finance, inventory and people.</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <span class="s7-caption">Mobile experience: Full logo in light workspace with brand colour wave</span>
+                        <use href="#cloud-core-dot" fill="var(--core-on-light)" />
+                        <use href="#primacloud-wordmark" color="var(--spectrum-end)" />
+                      </svg></div></div>
             </article>
 
             <!-- Moment 3: App icon & Browser favicon -->
             <article class="s7-panel" data-moment="3" data-asset-slot="icon-favicon-mockup">
-              <div class="mock-compact-stage">
-                <div class="mock-compact-card">
-                  <div class="mock-icon-pair">
-                    <div class="mock-app-icon mock-app-icon-dark">
-                      <svg viewBox="0 -33 266 266" aria-label="PrimaCloud dark app icon">
+<div class="product-shot icon-shot"><img class="studio-image" src="Artwork/PrimaCloud-Icon-Detail-v01.png" alt="PrimaCloud in a phone dock, browser address bar, and enlarged application icon."/><div class="icon-face"><svg viewBox="0 -33 266 266" aria-label="PrimaCloud dark app icon">
                         <use href="#cloud-arc-top" stroke="var(--cloud-blue)" />
                         <use href="#cloud-arc-left" stroke="var(--cloud-blue)" />
                         <use href="#cloud-arc-right" stroke="var(--cloud-cyan)" />
                         <use href="#cloud-core-dot" fill="var(--green-core)" />
-                      </svg>
-                    </div>
-                    <div class="mock-app-icon mock-app-icon-light">
-                      <svg viewBox="0 -33 266 266" aria-label="PrimaCloud light app icon">
+                      </svg></div><div class="browser-detail"><span><svg viewBox="0 -33 266 266" aria-label="PrimaCloud dark app icon">
                         <use href="#cloud-arc-top" stroke="var(--cloud-blue)" />
                         <use href="#cloud-arc-left" stroke="var(--cloud-blue)" />
                         <use href="#cloud-arc-right" stroke="var(--cloud-cyan)" />
                         <use href="#cloud-core-dot" fill="var(--green-core)" />
-                      </svg>
-                    </div>
-                  </div>
-                  <div class="mock-dock" aria-hidden="true">
-                    <span class="dock-tile"></span>
-                    <span class="dock-tile"></span>
-                    <span class="dock-tile dock-tile-prima">
-                      <svg viewBox="0 -33 266 266">
-                        <use href="#cloud-arc-top" stroke="var(--cloud-blue)" />
-                        <use href="#cloud-arc-left" stroke="var(--cloud-blue)" />
-                        <use href="#cloud-arc-right" stroke="var(--cloud-cyan)" />
-                        <use href="#cloud-core-dot" fill="var(--green-core)" />
-                      </svg>
-                    </span>
-                    <span class="dock-tile"></span>
-                    <span class="dock-tile"></span>
-                  </div>
-                  <span class="mock-group-label">App Icon · Dark, Light &amp; Dock</span>
-                </div>
-
-                <div class="mock-compact-card">
-                  <div class="mock-browser-chrome">
-                    <div class="mock-browser-tabs">
-                      <div class="mock-tab active">
-                        <svg class="mock-favicon-svg" viewBox="0 -33 266 266" aria-hidden="true">
-                          <use href="#cloud-arc-top" stroke="var(--cloud-blue)" />
-                          <use href="#cloud-arc-left" stroke="var(--cloud-blue)" />
-                          <use href="#cloud-arc-right" stroke="var(--cloud-cyan)" />
-                          <use href="#cloud-core-dot" fill="var(--green-core)" />
-                        </svg>
-                        <span>PrimaCloud — ERP</span>
-                      </div>
-                      <div class="mock-tab">
-                        <span>Q4 Financial Report</span>
-                      </div>
-                    </div>
-                    <div class="mock-browser-bar">
-                      <span>https://app.primacloud.io</span>
-                    </div>
-                  </div>
-                  <div class="mock-scale-row" aria-label="Symbol legibility across 16px, 24px, and 40px compact sizes">
-                    <div class="mock-scale-item">
-                      <svg width="16" height="16" viewBox="0 -33 266 266" aria-hidden="true">
-                        <use href="#cloud-arc-top" stroke="var(--cloud-blue)" />
-                        <use href="#cloud-arc-left" stroke="var(--cloud-blue)" />
-                        <use href="#cloud-arc-right" stroke="var(--cloud-cyan)" />
-                        <use href="#cloud-core-dot" fill="var(--green-core)" />
-                      </svg>
-                      <span>16px</span>
-                    </div>
-                    <div class="mock-scale-item">
-                      <svg width="24" height="24" viewBox="0 -33 266 266" aria-hidden="true">
-                        <use href="#cloud-arc-top" stroke="var(--cloud-blue)" />
-                        <use href="#cloud-arc-left" stroke="var(--cloud-blue)" />
-                        <use href="#cloud-arc-right" stroke="var(--cloud-cyan)" />
-                        <use href="#cloud-core-dot" fill="var(--green-core)" />
-                      </svg>
-                      <span>24px</span>
-                    </div>
-                    <div class="mock-scale-item">
-                      <svg width="38" height="38" viewBox="0 -33 266 266" aria-hidden="true">
-                        <use href="#cloud-arc-top" stroke="var(--cloud-blue)" />
-                        <use href="#cloud-arc-left" stroke="var(--cloud-blue)" />
-                        <use href="#cloud-arc-right" stroke="var(--cloud-cyan)" />
-                        <use href="#cloud-core-dot" fill="var(--green-core)" />
-                      </svg>
-                      <span>38px</span>
-                    </div>
-                  </div>
-                  <span class="mock-group-label">Browser Favicon &amp; Micro-scale Clarity</span>
-                </div>
-              </div>
-              <span class="s7-caption">Compact applications: Symbol-only mark at small scale</span>
+                      </svg>primacloud.com/app</span></div></div>
             </article>
 
             <!-- Moment 4: Loader animations built from the Prima & PrimaCloud symbols (open, unboxed showcase) -->
             <article class="s7-panel" data-moment="4" data-asset-slot="loader-animations">
-              <div class="loader-stage">
-                <!-- Loader 1: PrimaCloud symbol inside a dual-arc orbital loader -->
+<div class="product-shot laptop-shot loader-shot"><div class="laptop-set"><div class="studio-image"></div><div class="launch-screen"><div class="loader-stage">
+                <!-- The two symbols share one persistent Core throughout the launch. -->
                 <div class="loader-item">
                   <div class="loader-preview" aria-hidden="true">
-                    <svg class="loader-orbit-outer loader-motion" viewBox="0 0 160 160">
-                      <circle cx="80" cy="80" r="74" fill="none" stroke="rgba(244, 246, 250, 0.14)" stroke-width="1.25" stroke-dasharray="6 10" />
-                    </svg>
-                    <svg class="loader-orbit-svg loader-motion" viewBox="0 0 140 140">
-                      <defs>
-                        <linearGradient id="loader-orbit-grad" gradientUnits="userSpaceOnUse" x1="18" y1="18" x2="122" y2="122">
-                          <stop offset="0%" stop-color="var(--cyan)" />
-                          <stop offset="55%" stop-color="var(--blue)" />
-                          <stop offset="100%" stop-color="var(--cyan)" stop-opacity="0" />
-                        </linearGradient>
-                      </defs>
-                      <circle cx="70" cy="70" r="58" fill="none" stroke="rgba(244, 246, 250, 0.08)" stroke-width="4" />
-                      <circle cx="70" cy="70" r="58" fill="none" stroke="url(#loader-orbit-grad)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="132 232" />
-                    </svg>
-                    <svg class="loader-mark loader-mark-cloud" viewBox="0 -33 266 266">
-                      <use href="#cloud-arc-top" stroke="var(--cloud-blue)" />
-                      <use href="#cloud-arc-left" stroke="var(--cloud-blue)" />
-                      <use href="#cloud-arc-right" stroke="var(--cloud-cyan)" />
-                      <use href="#cloud-core-dot" fill="var(--green-core)" />
+                    <svg class="launch-mark" viewBox="-19 -17 304 234">
+                      <g class="launch-carrier">
+                      <g transform="translate(-3.667 70.333) scale(.66667)">
+                        <g class="launch-prima">
+                          <use href="#prima-arc-tr" fill="var(--blue-bright)"/>
+                          <use href="#prima-arc-br" fill="var(--cyan-bright)"/>
+                          <use href="#prima-arc-bl" fill="var(--blue-bright)"/>
+                          <use href="#prima-arc-tl" fill="var(--cyan-bright)"/>
+                        </g>
+                      </g>
+                      <g class="launch-cloud">
+                        <use href="#cloud-arc-left" stroke="var(--cloud-blue)"/>
+                        <use href="#cloud-arc-top" stroke="var(--cloud-blue)"/>
+                        <use href="#cloud-arc-right" stroke="var(--cloud-cyan)"/>
+                      </g>
+                      <use href="#cloud-core-dot" fill="var(--green-core)"/>
+                      </g>
                     </svg>
                   </div>
                   <div class="loader-meta">
-                    <span class="loader-name">Orbit ring</span>
-                    <span class="loader-context">PrimaCloud · App launch</span>
+                    <span class="loader-name">PrimaCloud</span>
+                    <span class="loader-context">Workspace launch</span>
                   </div>
                 </div>
 
@@ -790,8 +641,45 @@
                     <span class="loader-context">Brand spectrum · Loading</span>
                   </div>
                 </div>
+                <div class="loader-item" hidden>
+                  <div class="loader-preview" aria-hidden="true">
+                    <svg class="cloud-state cloud-connect" viewBox="-40 -32 346 264">
+                      
+                      <g class="connection-arcs">
+                          <use href="#cloud-arc-left" stroke="var(--cloud-blue)"/>
+                          <use href="#cloud-arc-top" stroke="var(--cloud-blue)"/>
+                          <use href="#cloud-arc-right" stroke="var(--cloud-cyan)"/>
+                        </g>
+                        <use href="#cloud-core-dot" fill="var(--green-core)"/>
+                    </svg>
+                  </div>
+                  <div class="loader-meta"><span class="loader-name">Connecting</span>
+                    <span class="loader-context">PrimaCloud · Workspace connection</span></div>
+                </div>
+                <div class="loader-item" hidden>
+                  <div class="loader-preview" aria-hidden="true">
+                    <svg class="cloud-state cloud-transfer" viewBox="0 0 440 176">
+                      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M90 70h147m-147 35h147" stroke="var(--line-strong)" stroke-width="2"/>
+                        <g class="sync-upload" stroke="var(--cloud-cyan)" stroke-width="5"><path d="M101 70h19m-6-6 6 6-6 6"/></g>
+                        <g class="sync-receipt" stroke="var(--green-core)" stroke-width="5"><path d="M225 105h-19m6-6-6 6 6 6"/></g>
+                        <rect x="14" y="39" width="75" height="96" rx="12" fill="var(--navy-deep)" stroke="var(--line-strong)" stroke-width="3"/>
+                        <path d="M32 65h39M32 81h30M32 97h18" stroke="var(--ink-muted)" stroke-width="5"/>
+                      </g>
+                      <g class="sync-confirm"><circle cx="82" cy="126" r="17" fill="var(--green-core)"/><path d="m74 126 5 5 10-11" fill="none" stroke="var(--spectrum-end)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+                      <g transform="translate(243 19) scale(.69)">
+                        <use href="#cloud-arc-left" stroke="var(--cloud-blue)"/>
+                        <use href="#cloud-arc-top" stroke="var(--cloud-blue)"/>
+                        <use href="#cloud-arc-right" stroke="var(--cloud-cyan)"/>
+                        <use href="#cloud-core-dot" fill="var(--green-core)"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <div class="loader-meta"><span class="loader-name sync-status" aria-label="Cloud sync demonstration"><span>Syncing changes</span><span>Changes synced</span></span>
+                    <span class="loader-context">PrimaCloud · Cloud sync</span></div>
+                </div>
               </div>
-              <span class="s7-caption">Loading states: Both symbols carry the experience while content loads</span>
+              </div></div></div><div class="motion-options" aria-label="Choose a loading state"><button type="button" data-loader="0" aria-pressed="true">App launch</button><button type="button" data-loader="4" aria-pressed="false">Connect</button><button type="button" data-loader="5" aria-pressed="false">Cloud sync</button><button type="button" data-loader="1" aria-pressed="false">Prima sync</button><button type="button" data-loader="2" aria-pressed="false">Activity</button><button type="button" data-loader="3" aria-pressed="false">Progress</button><button type="button" id="replay-launch">↻ Replay launch</button></div>
             </article>
           </div>
 
@@ -816,6 +704,7 @@
         <div class="frame s8-frame">
           <header class="s8-header">
             <h2 class="s8-title">One family. A consistent visual language.</h2>
+            <button type="button" class="compare-toggle" aria-haspopup="dialog">Choose a direction</button>
             <p class="s8-supporting" id="s8-supporting">Colour establishes recognition.</p>
           </header>
 
@@ -903,24 +792,24 @@
                   <span class="pt-label">Deep Navy · Full colour</span>
                 </div>
 
-                <!-- Tile 2: Sky Cyan — Deep Navy monochrome -->
+                <!-- Tile 2: Secondary Accent — Dark anchor monochrome -->
                 <div class="pt-card pt-cyan">
                   <div class="pt-pair">
-                    <svg class="pt-mark-prima" viewBox="0 0 200 200" aria-label="Prima dark symbol on Sky Cyan">
-                      <use href="#prima-arc-tr" fill="var(--navy)" />
-                      <use href="#prima-arc-br" fill="var(--navy)" />
-                      <use href="#prima-arc-bl" fill="var(--navy)" />
-                      <use href="#prima-arc-tl" fill="var(--navy)" />
-                      <use href="#prima-core-dot" fill="var(--navy)" />
+                    <svg class="pt-mark-prima" viewBox="0 0 200 200" aria-label="Prima dark symbol on secondary colour">
+                      <use href="#prima-arc-tr" fill="var(--spectrum-end)" />
+                      <use href="#prima-arc-br" fill="var(--spectrum-end)" />
+                      <use href="#prima-arc-bl" fill="var(--spectrum-end)" />
+                      <use href="#prima-arc-tl" fill="var(--spectrum-end)" />
+                      <use href="#prima-core-dot" fill="var(--spectrum-end)" />
                     </svg>
-                    <svg class="pt-mark-cloud" viewBox="0 -33 266 266" aria-label="PrimaCloud dark symbol on Sky Cyan">
-                      <use href="#cloud-arc-top" stroke="var(--navy)" />
-                      <use href="#cloud-arc-left" stroke="var(--navy)" />
-                      <use href="#cloud-arc-right" stroke="var(--navy)" />
-                      <use href="#cloud-core-dot" fill="var(--navy)" />
+                    <svg class="pt-mark-cloud" viewBox="0 -33 266 266" aria-label="PrimaCloud dark symbol on secondary colour">
+                      <use href="#cloud-arc-top" stroke="var(--spectrum-end)" />
+                      <use href="#cloud-arc-left" stroke="var(--spectrum-end)" />
+                      <use href="#cloud-arc-right" stroke="var(--spectrum-end)" />
+                      <use href="#cloud-core-dot" fill="var(--spectrum-end)" />
                     </svg>
                   </div>
-                  <span class="pt-label pt-label-dark">Sky Cyan · Dark mono</span>
+                  <span class="pt-label pt-label-dark">Secondary Accent · Dark mono</span>
                 </div>
 
                 <!-- Tile 3: Brand Gradient — Pure White monochrome -->
@@ -943,24 +832,24 @@
                   <span class="pt-label">Brand Gradient · White mono</span>
                 </div>
 
-                <!-- Tile 4: Prima Blue — White monochrome + Core Green option -->
+                <!-- Tile 4: Primary Colour — White monochrome + Core accent -->
                 <div class="pt-card pt-blue">
                   <div class="pt-pair">
-                    <svg class="pt-mark-prima" viewBox="0 0 200 200" aria-label="Prima white symbol on Prima Blue">
-                      <use href="#prima-arc-tr" fill="var(--cloud-white)" />
-                      <use href="#prima-arc-br" fill="var(--cloud-white)" />
-                      <use href="#prima-arc-bl" fill="var(--cloud-white)" />
-                      <use href="#prima-arc-tl" fill="var(--cloud-white)" />
+                    <svg class="pt-mark-prima" viewBox="0 0 200 200" aria-label="Prima white symbol on Primary colour">
+                      <use href="#prima-arc-tr" fill="var(--mark-neutral)" />
+                      <use href="#prima-arc-br" fill="var(--mark-neutral)" />
+                      <use href="#prima-arc-bl" fill="var(--mark-neutral)" />
+                      <use href="#prima-arc-tl" fill="var(--mark-neutral)" />
                       <use href="#prima-core-dot" fill="var(--green-core)" />
                     </svg>
-                    <svg class="pt-mark-cloud" viewBox="0 -33 266 266" aria-label="PrimaCloud white symbol on Prima Blue">
-                      <use href="#cloud-arc-top" stroke="#F4F6FA" />
-                      <use href="#cloud-arc-left" stroke="#F4F6FA" />
-                      <use href="#cloud-arc-right" stroke="#F4F6FA" />
+                    <svg class="pt-mark-cloud" viewBox="0 -33 266 266" aria-label="PrimaCloud white symbol on Primary colour">
+                      <use href="#cloud-arc-top" stroke="var(--mark-neutral)" />
+                      <use href="#cloud-arc-left" stroke="var(--mark-neutral)" />
+                      <use href="#cloud-arc-right" stroke="var(--mark-neutral)" />
                       <use href="#cloud-core-dot" fill="var(--green-core)" />
                     </svg>
                   </div>
-                  <span class="pt-label">Prima Blue · White + Core</span>
+                  <span class="pt-label">Primary Accent · White + Core</span>
                 </div>
               </div>
             </div>
@@ -971,7 +860,7 @@
                 <svg class="brand-shapes-svg" viewBox="0 0 1920 1080" fill="none" role="img" aria-label="Prima brand shapes derived from the circular arcs and Prima Core dot">
                   <rect width="1920" height="1080" fill="var(--navy)" />
                   <!-- Brand Shapes label (exact path from 4.svg) -->
-                  <path d="M134.72 944.48C136.107 945.067 137.2 945.96 138 947.16C138.8 948.36 139.2 949.707 139.2 951.2C139.2 953.36 138.44 955.2 136.92 956.72C135.4 958.24 133.56 959 131.4 959H119.2V931H130.48C132.533 931 134.307 931.747 135.8 933.24C137.267 934.707 138 936.467 138 938.52C138 941.133 136.907 943.12 134.72 944.48ZM130.48 933.64H122V943.4H130.48C131.76 943.4 132.867 942.933 133.8 942C134.733 941.013 135.2 939.853 135.2 938.52C135.2 937.213 134.733 936.067 133.8 935.08C132.867 934.12 131.76 933.64 130.48 933.64ZM122 956.36H131.4C132.787 956.36 133.96 955.867 134.92 954.88C135.907 953.893 136.4 952.667 136.4 951.2C136.4 949.76 135.907 948.547 134.92 947.56C133.96 946.547 132.787 946.04 131.4 946.04H122V956.36ZM146.245 939V942.32C147.471 939.893 149.578 938.68 152.565 938.68V941.24C150.645 941.24 149.111 941.8 147.965 942.92C146.818 944.013 146.245 945.667 146.245 947.88V959H143.605V939H146.245ZM172.172 942.92V939H174.812V959H172.172V955.08C170.332 958.013 167.639 959.48 164.092 959.48C161.239 959.48 158.799 958.467 156.772 956.44C154.772 954.413 153.772 951.933 153.772 949C153.772 946.067 154.772 943.587 156.772 941.56C158.799 939.533 161.239 938.52 164.092 938.52C167.639 938.52 170.332 939.987 172.172 942.92ZM158.692 954.64C160.212 956.16 162.079 956.92 164.292 956.92C166.505 956.92 168.372 956.16 169.892 954.64C171.412 953.067 172.172 951.187 172.172 949C172.172 946.787 171.412 944.92 169.892 943.4C168.372 941.853 166.505 941.08 164.292 941.08C162.079 941.08 160.212 941.853 158.692 943.4C157.172 944.92 156.412 946.787 156.412 949C156.412 951.187 157.172 953.067 158.692 954.64ZM189.762 938.52C192.162 938.52 194.068 939.267 195.482 940.76C196.895 942.227 197.602 944.213 197.602 946.72V959H194.962V946.72C194.962 944.933 194.482 943.547 193.522 942.56C192.588 941.573 191.255 941.08 189.522 941.08C187.522 941.08 185.935 941.707 184.762 942.96C183.615 944.213 183.042 946.067 183.042 948.52V959H180.402V939H183.042V942.12C184.535 939.72 186.775 938.52 189.762 938.52ZM219.906 942.92V931H222.546V959H219.906V955.08C218.066 958.013 215.373 959.48 211.826 959.48C208.973 959.48 206.533 958.467 204.506 956.44C202.506 954.413 201.506 951.933 201.506 949C201.506 946.067 202.506 943.587 204.506 941.56C206.533 939.533 208.973 938.52 211.826 938.52C215.373 938.52 218.066 939.987 219.906 942.92ZM206.426 954.64C207.946 956.16 209.813 956.92 212.026 956.92C214.24 956.92 216.106 956.16 217.626 954.64C219.146 953.067 219.906 951.187 219.906 949C219.906 946.787 219.146 944.92 217.626 943.4C216.106 941.853 214.24 941.08 212.026 941.08C209.813 941.08 207.946 941.853 206.426 943.4C204.906 944.92 204.146 946.787 204.146 949C204.146 951.187 204.906 953.067 206.426 954.64ZM247.336 959.48C244.776 959.48 242.576 958.88 240.736 957.68C238.923 956.453 237.656 954.773 236.936 952.64L239.336 951.24C239.843 953 240.776 954.36 242.136 955.32C243.523 956.28 245.269 956.76 247.376 956.76C249.429 956.76 251.043 956.307 252.216 955.4C253.389 954.493 253.976 953.267 253.976 951.72C253.976 950.253 253.443 949.147 252.376 948.4C251.336 947.653 249.576 946.88 247.096 946.08C244.136 945.093 242.216 944.32 241.336 943.76C239.203 942.48 238.136 940.627 238.136 938.2C238.136 935.827 238.963 933.96 240.616 932.6C242.243 931.213 244.283 930.52 246.736 930.52C248.843 930.52 250.709 931.08 252.336 932.2C253.963 933.293 255.176 934.747 255.976 936.56L253.616 937.88C252.336 934.787 250.043 933.24 246.736 933.24C244.976 933.24 243.563 933.68 242.496 934.56C241.456 935.413 240.936 936.587 240.936 938.08C240.936 939.493 241.416 940.533 242.376 941.2C243.363 941.893 244.949 942.6 247.136 943.32L249.296 944.08C249.749 944.213 250.389 944.453 251.216 944.8C252.123 945.147 252.749 945.44 253.096 945.68C254.509 946.533 255.403 947.32 255.776 948.04C256.443 949.107 256.776 950.307 256.776 951.64C256.776 954.013 255.909 955.92 254.176 957.36C252.443 958.773 250.163 959.48 247.336 959.48ZM270.543 938.52C272.943 938.52 274.849 939.267 276.263 940.76C277.676 942.227 278.383 944.213 278.383 946.72V959H275.743V946.72C275.743 944.933 275.263 943.547 274.303 942.56C273.369 941.573 272.036 941.08 270.303 941.08C268.303 941.08 266.716 941.707 265.543 942.96C264.396 944.213 263.823 946.067 263.823 948.52V959H261.183V931H263.823V942.12C265.316 939.72 267.556 938.52 270.543 938.52ZM300.688 942.92V939H303.327V959H300.688V955.08C298.848 958.013 296.154 959.48 292.607 959.48C289.754 959.48 287.314 958.467 285.288 956.44C283.288 954.413 282.288 951.933 282.288 949C282.288 946.067 283.288 943.587 285.288 941.56C287.314 939.533 289.754 938.52 292.607 938.52C296.154 938.52 298.848 939.987 300.688 942.92ZM287.208 954.64C288.727 956.16 290.594 956.92 292.807 956.92C295.021 956.92 296.887 956.16 298.408 954.64C299.928 953.067 300.688 951.187 300.688 949C300.688 946.787 299.928 944.92 298.408 943.4C296.887 941.853 295.021 941.08 292.807 941.08C290.594 941.08 288.727 941.853 287.208 943.4C285.688 944.92 284.928 946.787 284.928 949C284.928 951.187 285.688 953.067 287.208 954.64ZM319.637 938.52C322.491 938.52 324.917 939.533 326.917 941.56C328.944 943.587 329.957 946.067 329.957 949C329.957 951.933 328.944 954.413 326.917 956.44C324.917 958.467 322.491 959.48 319.637 959.48C316.091 959.48 313.397 958.013 311.557 955.08V967H308.917V939H311.557V942.92C313.397 939.987 316.091 938.52 319.637 938.52ZM313.837 954.64C315.357 956.16 317.224 956.92 319.437 956.92C321.651 956.92 323.517 956.16 325.037 954.64C326.557 953.067 327.317 951.187 327.317 949C327.317 946.787 326.557 944.92 325.037 943.4C323.517 941.853 321.651 941.08 319.437 941.08C317.224 941.08 315.357 941.853 313.837 943.4C312.317 944.92 311.557 946.787 311.557 949C311.557 951.187 312.317 953.067 313.837 954.64ZM343.587 938.52C346.574 938.52 348.96 939.573 350.747 941.68C352.587 943.76 353.507 946.227 353.507 949.08C353.507 949.213 353.48 949.627 353.427 950.32H335.867C336.134 952.32 336.987 953.92 338.427 955.12C339.867 956.32 341.667 956.92 343.827 956.92C346.867 956.92 349.014 955.787 350.267 953.52L352.587 954.88C351.707 956.32 350.494 957.453 348.947 958.28C347.427 959.08 345.707 959.48 343.787 959.48C340.64 959.48 338.08 958.493 336.107 956.52C334.134 954.547 333.147 952.04 333.147 949C333.147 945.987 334.12 943.493 336.067 941.52C338.014 939.52 340.52 938.52 343.587 938.52ZM343.587 941.08C341.507 941.08 339.76 941.693 338.347 942.92C336.96 944.147 336.134 945.76 335.867 947.76H350.787C350.494 945.627 349.68 943.987 348.347 942.84C346.96 941.667 345.374 941.08 343.587 941.08ZM359.005 944.24C359.005 945.787 360.378 946.92 363.125 947.64C363.898 947.827 364.405 947.96 364.645 948.04C364.885 948.093 365.352 948.24 366.045 948.48C366.765 948.693 367.258 948.88 367.525 949.04C367.818 949.2 368.218 949.453 368.725 949.8C369.232 950.12 369.592 950.453 369.805 950.8C370.018 951.12 370.218 951.547 370.405 952.08C370.592 952.587 370.685 953.133 370.685 953.72C370.685 955.427 370.005 956.813 368.645 957.88C367.338 958.947 365.605 959.48 363.445 959.48C361.578 959.48 359.965 959.067 358.605 958.24C357.245 957.387 356.285 956.267 355.725 954.88L357.965 953.56C358.338 954.6 359.005 955.427 359.965 956.04C360.952 956.627 362.112 956.92 363.445 956.92C364.805 956.92 365.912 956.653 366.765 956.12C367.618 955.587 368.045 954.787 368.045 953.72C368.045 952.173 366.672 951.04 363.925 950.32C363.152 950.133 362.645 950.013 362.405 949.96C362.165 949.88 361.685 949.733 360.965 949.52C360.272 949.28 359.778 949.08 359.485 948.92C359.218 948.76 358.832 948.52 358.325 948.2C357.818 947.853 357.458 947.52 357.245 947.2C357.032 946.853 356.832 946.427 356.645 945.92C356.458 945.387 356.365 944.827 356.365 944.24C356.365 942.613 357.005 941.253 358.285 940.16C359.618 939.067 361.258 938.52 363.205 938.52C364.805 938.52 366.218 938.88 367.445 939.6C368.698 940.32 369.618 941.32 370.205 942.6L368.005 943.88C367.258 942.013 365.658 941.08 363.205 941.08C362.005 941.08 361.005 941.36 360.205 941.92C359.405 942.48 359.005 943.253 359.005 944.24Z" fill="white" />
+                  <path d="M134.72 944.48C136.107 945.067 137.2 945.96 138 947.16C138.8 948.36 139.2 949.707 139.2 951.2C139.2 953.36 138.44 955.2 136.92 956.72C135.4 958.24 133.56 959 131.4 959H119.2V931H130.48C132.533 931 134.307 931.747 135.8 933.24C137.267 934.707 138 936.467 138 938.52C138 941.133 136.907 943.12 134.72 944.48ZM130.48 933.64H122V943.4H130.48C131.76 943.4 132.867 942.933 133.8 942C134.733 941.013 135.2 939.853 135.2 938.52C135.2 937.213 134.733 936.067 133.8 935.08C132.867 934.12 131.76 933.64 130.48 933.64ZM122 956.36H131.4C132.787 956.36 133.96 955.867 134.92 954.88C135.907 953.893 136.4 952.667 136.4 951.2C136.4 949.76 135.907 948.547 134.92 947.56C133.96 946.547 132.787 946.04 131.4 946.04H122V956.36ZM146.245 939V942.32C147.471 939.893 149.578 938.68 152.565 938.68V941.24C150.645 941.24 149.111 941.8 147.965 942.92C146.818 944.013 146.245 945.667 146.245 947.88V959H143.605V939H146.245ZM172.172 942.92V939H174.812V959H172.172V955.08C170.332 958.013 167.639 959.48 164.092 959.48C161.239 959.48 158.799 958.467 156.772 956.44C154.772 954.413 153.772 951.933 153.772 949C153.772 946.067 154.772 943.587 156.772 941.56C158.799 939.533 161.239 938.52 164.092 938.52C167.639 938.52 170.332 939.987 172.172 942.92ZM158.692 954.64C160.212 956.16 162.079 956.92 164.292 956.92C166.505 956.92 168.372 956.16 169.892 954.64C171.412 953.067 172.172 951.187 172.172 949C172.172 946.787 171.412 944.92 169.892 943.4C168.372 941.853 166.505 941.08 164.292 941.08C162.079 941.08 160.212 941.853 158.692 943.4C157.172 944.92 156.412 946.787 156.412 949C156.412 951.187 157.172 953.067 158.692 954.64ZM189.762 938.52C192.162 938.52 194.068 939.267 195.482 940.76C196.895 942.227 197.602 944.213 197.602 946.72V959H194.962V946.72C194.962 944.933 194.482 943.547 193.522 942.56C192.588 941.573 191.255 941.08 189.522 941.08C187.522 941.08 185.935 941.707 184.762 942.96C183.615 944.213 183.042 946.067 183.042 948.52V959H180.402V939H183.042V942.12C184.535 939.72 186.775 938.52 189.762 938.52ZM219.906 942.92V931H222.546V959H219.906V955.08C218.066 958.013 215.373 959.48 211.826 959.48C208.973 959.48 206.533 958.467 204.506 956.44C202.506 954.413 201.506 951.933 201.506 949C201.506 946.067 202.506 943.587 204.506 941.56C206.533 939.533 208.973 938.52 211.826 938.52C215.373 938.52 218.066 939.987 219.906 942.92ZM206.426 954.64C207.946 956.16 209.813 956.92 212.026 956.92C214.24 956.92 216.106 956.16 217.626 954.64C219.146 953.067 219.906 951.187 219.906 949C219.906 946.787 219.146 944.92 217.626 943.4C216.106 941.853 214.24 941.08 212.026 941.08C209.813 941.08 207.946 941.853 206.426 943.4C204.906 944.92 204.146 946.787 204.146 949C204.146 951.187 204.906 953.067 206.426 954.64ZM247.336 959.48C244.776 959.48 242.576 958.88 240.736 957.68C238.923 956.453 237.656 954.773 236.936 952.64L239.336 951.24C239.843 953 240.776 954.36 242.136 955.32C243.523 956.28 245.269 956.76 247.376 956.76C249.429 956.76 251.043 956.307 252.216 955.4C253.389 954.493 253.976 953.267 253.976 951.72C253.976 950.253 253.443 949.147 252.376 948.4C251.336 947.653 249.576 946.88 247.096 946.08C244.136 945.093 242.216 944.32 241.336 943.76C239.203 942.48 238.136 940.627 238.136 938.2C238.136 935.827 238.963 933.96 240.616 932.6C242.243 931.213 244.283 930.52 246.736 930.52C248.843 930.52 250.709 931.08 252.336 932.2C253.963 933.293 255.176 934.747 255.976 936.56L253.616 937.88C252.336 934.787 250.043 933.24 246.736 933.24C244.976 933.24 243.563 933.68 242.496 934.56C241.456 935.413 240.936 936.587 240.936 938.08C240.936 939.493 241.416 940.533 242.376 941.2C243.363 941.893 244.949 942.6 247.136 943.32L249.296 944.08C249.749 944.213 250.389 944.453 251.216 944.8C252.123 945.147 252.749 945.44 253.096 945.68C254.509 946.533 255.403 947.32 255.776 948.04C256.443 949.107 256.776 950.307 256.776 951.64C256.776 954.013 255.909 955.92 254.176 957.36C252.443 958.773 250.163 959.48 247.336 959.48ZM270.543 938.52C272.943 938.52 274.849 939.267 276.263 940.76C277.676 942.227 278.383 944.213 278.383 946.72V959H275.743V946.72C275.743 944.933 275.263 943.547 274.303 942.56C273.369 941.573 272.036 941.08 270.303 941.08C268.303 941.08 266.716 941.707 265.543 942.96C264.396 944.213 263.823 946.067 263.823 948.52V959H261.183V931H263.823V942.12C265.316 939.72 267.556 938.52 270.543 938.52ZM300.688 942.92V939H303.327V959H300.688V955.08C298.848 958.013 296.154 959.48 292.607 959.48C289.754 959.48 287.314 958.467 285.288 956.44C283.288 954.413 282.288 951.933 282.288 949C282.288 946.067 283.288 943.587 285.288 941.56C287.314 939.533 289.754 938.52 292.607 938.52C296.154 938.52 298.848 939.987 300.688 942.92ZM287.208 954.64C288.727 956.16 290.594 956.92 292.807 956.92C295.021 956.92 296.887 956.16 298.408 954.64C299.928 953.067 300.688 951.187 300.688 949C300.688 946.787 299.928 944.92 298.408 943.4C296.887 941.853 295.021 941.08 292.807 941.08C290.594 941.08 288.727 941.853 287.208 943.4C285.688 944.92 284.928 946.787 284.928 949C284.928 951.187 285.688 953.067 287.208 954.64ZM319.637 938.52C322.491 938.52 324.917 939.533 326.917 941.56C328.944 943.587 329.957 946.067 329.957 949C329.957 951.933 328.944 954.413 326.917 956.44C324.917 958.467 322.491 959.48 319.637 959.48C316.091 959.48 313.397 958.013 311.557 955.08V967H308.917V939H311.557V942.92C313.397 939.987 316.091 938.52 319.637 938.52ZM313.837 954.64C315.357 956.16 317.224 956.92 319.437 956.92C321.651 956.92 323.517 956.16 325.037 954.64C326.557 953.067 327.317 951.187 327.317 949C327.317 946.787 326.557 944.92 325.037 943.4C323.517 941.853 321.651 941.08 319.437 941.08C317.224 941.08 315.357 941.853 313.837 943.4C312.317 944.92 311.557 946.787 311.557 949C311.557 951.187 312.317 953.067 313.837 954.64ZM343.587 938.52C346.574 938.52 348.96 939.573 350.747 941.68C352.587 943.76 353.507 946.227 353.507 949.08C353.507 949.213 353.48 949.627 353.427 950.32H335.867C336.134 952.32 336.987 953.92 338.427 955.12C339.867 956.32 341.667 956.92 343.827 956.92C346.867 956.92 349.014 955.787 350.267 953.52L352.587 954.88C351.707 956.32 350.494 957.453 348.947 958.28C347.427 959.08 345.707 959.48 343.787 959.48C340.64 959.48 338.08 958.493 336.107 956.52C334.134 954.547 333.147 952.04 333.147 949C333.147 945.987 334.12 943.493 336.067 941.52C338.014 939.52 340.52 938.52 343.587 938.52ZM343.587 941.08C341.507 941.08 339.76 941.693 338.347 942.92C336.96 944.147 336.134 945.76 335.867 947.76H350.787C350.494 945.627 349.68 943.987 348.347 942.84C346.96 941.667 345.374 941.08 343.587 941.08ZM359.005 944.24C359.005 945.787 360.378 946.92 363.125 947.64C363.898 947.827 364.405 947.96 364.645 948.04C364.885 948.093 365.352 948.24 366.045 948.48C366.765 948.693 367.258 948.88 367.525 949.04C367.818 949.2 368.218 949.453 368.725 949.8C369.232 950.12 369.592 950.453 369.805 950.8C370.018 951.12 370.218 951.547 370.405 952.08C370.592 952.587 370.685 953.133 370.685 953.72C370.685 955.427 370.005 956.813 368.645 957.88C367.338 958.947 365.605 959.48 363.445 959.48C361.578 959.48 359.965 959.067 358.605 958.24C357.245 957.387 356.285 956.267 355.725 954.88L357.965 953.56C358.338 954.6 359.005 955.427 359.965 956.04C360.952 956.627 362.112 956.92 363.445 956.92C364.805 956.92 365.912 956.653 366.765 956.12C367.618 955.587 368.045 954.787 368.045 953.72C368.045 952.173 366.672 951.04 363.925 950.32C363.152 950.133 362.645 950.013 362.405 949.96C362.165 949.88 361.685 949.733 360.965 949.52C360.272 949.28 359.778 949.08 359.485 948.92C359.218 948.76 358.832 948.52 358.325 948.2C357.818 947.853 357.458 947.52 357.245 947.2C357.032 946.853 356.832 946.427 356.645 945.92C356.458 945.387 356.365 944.827 356.365 944.24C356.365 942.613 357.005 941.253 358.285 940.16C359.618 939.067 361.258 938.52 363.205 938.52C364.805 938.52 366.218 938.88 367.445 939.6C368.698 940.32 369.618 941.32 370.205 942.6L368.005 943.88C367.258 942.013 365.658 941.08 363.205 941.08C362.005 941.08 361.005 941.36 360.205 941.92C359.405 942.48 359.005 943.253 359.005 944.24Z" fill="var(--wordmark-ink)" />
 
                   <!-- Exact Prima logo on left (from 4.svg) -->
                   <g transform="translate(164 324) scale(0.75)">
@@ -1138,9 +1027,9 @@
       <span class="theme-dots" aria-hidden="true"><i style="background:#111315"></i><i style="background:#0D9488"></i><i style="background:#CBFF4D"></i></span>
       <span>Carbon &amp; Signal</span>
     </button>
-    <button type="button" class="theme-btn" data-theme-choice="forest" aria-pressed="false" title="Swiss Paper & Forest — Non-Blue Light (T)">
-      <span class="theme-dots" aria-hidden="true"><i style="background:#F7F6F2"></i><i style="background:#0F6E4A"></i><i style="background:#E85D2A"></i></span>
-      <span>Swiss Paper</span>
+    <button type="button" class="theme-btn" data-theme-choice="iris" aria-pressed="false" title="Studio Iris — Warm Alabaster, Electric Iris & Vivid Mint (T)">
+      <span class="theme-dots" aria-hidden="true"><i style="background:#FAF9F7"></i><i style="background:#5B3DF5"></i><i style="background:#00B87C"></i></span>
+      <span>Studio Iris</span>
     </button>
   </div>
 
@@ -1190,6 +1079,35 @@
     <p class="script-cue" id="script-cue"></p>
   </aside>
 
+  <dialog id="palette-comparison" aria-labelledby="compare-title">
+    <div class="comparison-header"><h2 id="compare-title">Which direction should we develop?</h2><form method="dialog"><button>Close</button></form></div>
+    <p class="direction-note"><strong>We recommend Prima Neon.</strong> Its navy field and bright Core connect the opening reveal to the workspace. Daylight Cobalt shows the same identity on a light navigation surface.</p>
+    <div class="comparison-views" aria-label="Comparison preview"><button data-preview="desktop" aria-pressed="true">Desktop screen</button><button data-preview="identity" aria-pressed="false">Brand reveal</button></div>
+    <div class="comparison-grid" data-preview="desktop"></div>
+  </dialog>
+  <template id="palette-sample">
+    <button type="button" class="palette-sample">
+      <span class="sample-art"><svg viewBox="0 0 1226 200" aria-hidden="true">
+        <use href="#cloud-arc-top" stroke="var(--sample-blue)"/>
+        <use href="#cloud-arc-left" stroke="var(--sample-blue)"/>
+        <use href="#cloud-arc-right" stroke="var(--sample-cyan)"/>
+        <use href="#cloud-core-dot" fill="var(--sample-core)"/>
+        <use href="#primacloud-wordmark" color="var(--sample-ink)"/>
+      </svg></span>
+      <span class="sample-footer"><strong></strong><span class="sample-action">Apply palette</span></span>
+    </button>
+  </template>
+  <dialog id="app-viewer" aria-label="PrimaCloud desktop preview">
+    <div class="viewer-shell">
+      <header class="viewer-bar">
+        <strong>PrimaCloud</strong>
+        <label>Screen <select id="viewer-screen"></select></label>
+        <label>Palette <select id="viewer-theme"></select></label>
+        <button type="button" id="close-viewer">Close preview</button>
+      </header>
+      <div class="viewer-canvas"><object id="viewer-art" type="image/svg+xml" tabindex="-1" aria-label="PrimaCloud desktop screen"></object></div>
+    </div>
+  </dialog>
   <script src="app.js"></script>
 </body>
 </html>
