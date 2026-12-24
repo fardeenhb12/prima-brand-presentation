@@ -23,7 +23,7 @@
       id: 3,
       title: "Explain the Prima symbol",
       script:
-        "“The Core gives the identity its common foundation. The surrounding elements come together as a family, while their circular arrangement suggests continuity and progress. Together, they form the Prima master-brand symbol.”",
+        "“The Core is our fixed anchor. Four stepped quarter-arcs interlock around it like clockwise turbine blades—turning static symmetry into forward momentum and driving the eye naturally left-to-right into the Prima wordmark.”",
       cue: "Step through Prima Core → Connected elements → Continuous progress → One product family → Complete logo.",
       stops: [0.14, 0.34, 0.54, 0.74, 0.92],
     },
@@ -134,6 +134,7 @@
   // Scene-specific cached DOM refs
   const s3Items = Array.from(document.querySelectorAll(".s3-grid .breakdown-item"));
   const s3Finale = document.querySelector(".s3-finale");
+  const s3TurbineVisual = document.getElementById("s3-turbine-visual");
   const s6Items = Array.from(document.querySelectorAll(".s6-grid .breakdown-item"));
   const s6Finale = document.querySelector(".s6-finale");
   const s7Panels = Array.from(document.querySelectorAll(".s7-panel"));
@@ -371,7 +372,7 @@
     el.classList.toggle("is-assembled", isAssembled);
   }
 
-  function updateBreakdown(items, finale, p) {
+  function updateBreakdown(items, finale, p, turbineEl) {
     let activeStep = 0;
     if (p < 0.24) activeStep = 0;
     else if (p < 0.44) activeStep = 1;
@@ -384,6 +385,9 @@
       item.classList.toggle("is-active", i === activeStep || activeStep === 4);
     });
     finale.classList.toggle("is-visible", activeStep === 4);
+    if (turbineEl && !turbineEl.dataset.hoverStep) {
+      turbineEl.dataset.activeStep = String(activeStep);
+    }
   }
 
   function updateScene4(el, p) {
@@ -393,23 +397,11 @@
   }
 
   function updateScene5(el, p) {
-    // Beat 1: Prima symbol dissolves surrounding arcs, leaving Prima Core dot as visual bridge
-    // Beat 2: Prima Core dot glides cleanly into PrimaCloud hero lockup
-    // Beat 3: Approved PrimaCloud hero artwork + cloud arcs + wordmark settle
-    const arcsFade = 1 - range(p, 0.12, 0.34);
-    const bridgeOut = range(p, 0.38, 0.56);
-    const cloudIn = range(p, 0.4, 0.64);
-    const wordIn = range(p, 0.56, 0.78);
-    const copyIn = range(p, 0.68, 0.88);
-
-    el.style.setProperty("--s5-prima-arcs", String(arcsFade));
-    el.style.setProperty("--s5-prima-vis", String(1 - bridgeOut));
-    el.style.setProperty("--s5-prima-scale", String(lerp(1, 0.82, bridgeOut)));
-    el.style.setProperty("--s5-hero-bg", String(cloudIn));
-    el.style.setProperty("--s5-cloud-vis", String(cloudIn));
-    el.style.setProperty("--s5-cloud-arcs", String(range(p, 0.44, 0.68)));
-    el.style.setProperty("--s5-cloud-word", String(wordIn));
-    el.style.setProperty("--s5-copy", String(copyIn));
+    // State 0 (p < 0.24): Prima turbine symbol centered with glowing Prima Core
+    // State 1 (.is-core, 0.24 <= p < 0.56): Prima arcs dissolve; single glowing Core holds center
+    // State 2 (.is-cloud, p >= 0.56): Glowing Core glides smoothly into PrimaCloud → arcs & wordmark bloom
+    el.classList.toggle("is-core", p >= 0.24 && p < 0.56);
+    el.classList.toggle("is-cloud", p >= 0.56);
   }
 
   function updateScene7(p) {
@@ -474,7 +466,7 @@
           updateScene2(track, p);
           break;
         case 2:
-          updateBreakdown(s3Items, s3Finale, p);
+          updateBreakdown(s3Items, s3Finale, p, s3TurbineVisual);
           break;
         case 3:
           updateScene4(track, p);
@@ -545,6 +537,153 @@
   if (params.get("notes") === "1") {
     setDrawer(presenterDrawer, notesToggle, true);
   }
+  // Interactive Scene 3 Forward Turbine hover/click inspection
+  if (s3TurbineVisual && s3Items.length) {
+    s3Items.forEach((item, i) => {
+      item.addEventListener("mouseenter", () => {
+        s3TurbineVisual.dataset.hoverStep = String(i);
+        s3TurbineVisual.dataset.activeStep = String(i);
+      });
+      item.addEventListener("mouseleave", () => {
+        delete s3TurbineVisual.dataset.hoverStep;
+        requestRender();
+      });
+      item.addEventListener("click", () => scrollToSceneStop(2, i));
+    });
+  }
+
+  // Live 4-world brand theme switcher (2 Dark, 2 Light; 2 Blue, 2 Non-Blue)
+  const THEMES = {
+    neon: {
+      swatches: {
+        white: ["#F4F6FA", "R244 G246 B250", "Cloud White · Canvas"],
+        cyan: ["#53CCF2", "R83 G204 B242", "Sky Cyan · Motion"],
+        navy: ["#090E3E", "R9 G14 B62", "Deep Navy · Anchor"],
+        green: ["#CBFF4D", "R203 G255 B77", "Signal Neon · Prima Core"],
+        blue: ["#2E6BE0", "R46 G107 B224", "Prima Blue · Primary"],
+      },
+      stops: ["#CBFF4D", "#53CCF2", "#2E6BE0", "#090E3E"],
+      coreRule: [
+        "Dark surfaces & dark pills · #CBFF4D",
+        "15.1:1 contrast — full Signal Neon intensity",
+        "White & light UI · #16A34A companion",
+        "Steps to optical emerald on white (or seat #CBFF4D in a dark badge)",
+      ],
+    },
+    daylight: {
+      swatches: {
+        white: ["#EEF4FD", "R238 G244 B253", "Ice Surface · Canvas"],
+        cyan: ["#0EA5E9", "R14 G165 B233", "Sky Electric · Motion"],
+        navy: ["#16191B", "R22 G25 B27", "Obsidian · Editorial Ink"],
+        green: ["#FF6430", "R255 G100 B48", "Signal Orange · Prima Core"],
+        blue: ["#0055FF", "R0 G85 B255", "Electric Cobalt · Primary"],
+      },
+      stops: ["#FF6430", "#0EA5E9", "#0055FF", "#16191B"],
+      coreRule: [
+        "Dark badges & accents · #FF6430",
+        "5.6:1 contrast on Obsidian #16191B",
+        "White & Ice canvas · #FF6430 Core",
+        "3.1:1 graphic contrast — engineered for daylight-first UI",
+      ],
+    },
+    carbon: {
+      swatches: {
+        white: ["#F5F5F2", "R245 G245 B242", "Warm Alabaster · Ink"],
+        cyan: ["#2DD4BF", "R45 G212 B191", "Mint Teal · Motion"],
+        navy: ["#111315", "R17 G19 B21", "Matte Obsidian · Canvas"],
+        green: ["#CBFF4D", "R203 G255 B77", "Signal Neon · Prima Core"],
+        blue: ["#0D9488", "R13 G148 B136", "Deep Teal · Primary"],
+      },
+      stops: ["#CBFF4D", "#2DD4BF", "#0D9488", "#111315"],
+      coreRule: [
+        "Matte Obsidian surfaces · #CBFF4D",
+        "16.8:1 contrast — non-blue industrial precision",
+        "White & light UI · #16A34A companion",
+        "Steps to optical emerald on white (or dark-backed #CBFF4D pill)",
+      ],
+    },
+    forest: {
+      swatches: {
+        white: ["#ECECE4", "R236 G236 B228", "Warm Paper · Surface"],
+        cyan: ["#22C55E", "R34 G197 B94", "Fresh Sage · Motion"],
+        navy: ["#141A17", "R20 G26 B23", "Forest Ink · Typography"],
+        green: ["#E85D2A", "R232 G93 B42", "Terracotta · Prima Core"],
+        blue: ["#0F6E4A", "R15 G110 B74", "Forest Emerald · Primary"],
+      },
+      stops: ["#E85D2A", "#22C55E", "#0F6E4A", "#141A17"],
+      coreRule: [
+        "Dark Forest badges · #E85D2A",
+        "5.4:1 contrast on Forest Ink #141A17",
+        "Warm Paper canvas · #E85D2A Core",
+        "3.5:1 graphic contrast — calm, trustworthy non-blue ERP",
+      ],
+    },
+  };
+
+  const THEME_ORDER = ["neon", "daylight", "carbon", "forest"];
+  const themeBtns = Array.from(document.querySelectorAll(".theme-btn"));
+  const ccrDarkTitle = document.getElementById("ccr-dark-title");
+  const ccrDarkSub = document.getElementById("ccr-dark-sub");
+  const ccrLightTitle = document.getElementById("ccr-light-title");
+  const ccrLightSub = document.getElementById("ccr-light-sub");
+
+  function applyTheme(name, persist = true) {
+    const key = THEMES[name] ? name : "neon";
+    document.body.dataset.theme = key;
+    const cfg = THEMES[key];
+
+    Object.entries(cfg.swatches).forEach(([slot, [hex, rgb, role]]) => {
+      const card = document.querySelector(`.swatch[data-swatch="${slot}"]`);
+      if (!card) return;
+      const strong = card.querySelector("strong");
+      const spans = card.querySelectorAll("span");
+      if (strong) strong.textContent = hex;
+      if (spans[0]) spans[0].textContent = rgb;
+      if (spans[1]) spans[1].textContent = role;
+    });
+
+    cfg.stops.forEach((hex, i) => {
+      const em = document.querySelector(`[data-stop="${i}"]`);
+      if (em) em.textContent = hex;
+    });
+
+    if (cfg.coreRule && ccrDarkTitle && ccrDarkSub && ccrLightTitle && ccrLightSub) {
+      [ccrDarkTitle.textContent, ccrDarkSub.textContent, ccrLightTitle.textContent, ccrLightSub.textContent] = cfg.coreRule;
+    }
+
+    themeBtns.forEach((btn) => {
+      const active = btn.dataset.themeChoice === key;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    if (persist) {
+      try {
+        window.localStorage.setItem("prima-brand-theme", key);
+      } catch (_) {}
+    }
+  }
+
+  themeBtns.forEach((btn) => {
+    btn.addEventListener("click", () => applyTheme(btn.dataset.themeChoice));
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.key === "t" || e.key === "T") {
+      const cur = document.body.dataset.theme || "neon";
+      const next = THEME_ORDER[(THEME_ORDER.indexOf(cur) + 1) % THEME_ORDER.length];
+      applyTheme(next);
+    }
+  });
+
+  const urlTheme = params.get("theme");
+  let savedTheme = null;
+  try {
+    savedTheme = window.localStorage.getItem("prima-brand-theme");
+  } catch (_) {}
+  applyTheme(urlTheme || savedTheme || "neon", false);
+
   updateHUD(0);
   render();
 })();

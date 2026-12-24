@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Prima Core &amp; Forward Turbine</title>
+  <style>
+    @font-face { font-family: "Gilroy"; src: url("assets/fonts/Gilroy-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Gilroy"; src: url("assets/fonts/Gilroy-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+    @font-face { font-family: "Gilroy"; src: url("assets/fonts/Gilroy-Semibold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+    @font-face { font-family: "Gilroy"; src: url("assets/fonts/Gilroy-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+
+    :root {
+      --navy-deep: #070B2A;
+      --surface: rgba(255, 255, 255, 0.045);
+      --border: rgba(255, 255, 255, 0.10);
+      --blue: #3D7AF2;
+      --cyan: #5ECEF6;
+      --green: #79D348;
+      --white: #F4F6FA;
+      --muted: #9AA6C5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background: var(--navy-deep);
+      color: var(--white);
+      font-family: "Gilroy", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+    .slide {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(36px, 6vw, 80px) clamp(32px, 6.5vw, 96px);
+      background:
+        radial-gradient(70% 70% at 15% 15%, rgba(61, 122, 242, 0.16), transparent 60%),
+        radial-gradient(60% 60% at 85% 85%, rgba(94, 206, 246, 0.12), transparent 60%),
+        var(--navy-deep);
+    }
+
+    .slide-inner {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: clamp(28px, 3.2vw, 44px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      margin-bottom: clamp(24px, 3.5vw, 40px);
+    }
+
+    .turbine-layout {
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) minmax(340px, 1.35fr);
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+
+    .turbine-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: clamp(28px, 3.2vw, 44px);
+    }
+
+    .turbine-mark {
+      width: clamp(210px, 24vw, 290px);
+      height: auto;
+      overflow: visible;
+    }
+
+    .turbine-blades {
+      transform-origin: 100px 100px;
+      animation: spinSlow 24s linear infinite;
+    }
+
+    .blade-highlight {
+      stroke: rgba(255, 255, 255, 0.78);
+      stroke-width: 1.5;
+      stroke-linejoin: miter;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .orbit-guide {
+      fill: none;
+      stroke: rgba(94, 206, 246, 0.35);
+      stroke-width: 1.25;
+      stroke-dasharray: 4 5;
+      vector-effect: non-scaling-stroke;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .direction-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .story-cards {
+      display: grid;
+      gap: 16px;
+    }
+
+    .story-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 26px;
+    }
+
+    .story-item h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dot-chip {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .story-item p {
+      font-size: 15px;
+      line-height: 1.58;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .turbine-layout { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .turbine-blades { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <path id="p-tr" d="M118 26A82 82 0 0 1 200 108H172A54 54 0 0 0 118 54V26Z" />
+      <path id="p-br" d="M174 118A82 82 0 0 1 92 200V172A54 54 0 0 0 146 118H174Z" />
+      <path id="p-bl" d="M82 174A82 82 0 0 1 0 92H28A54 54 0 0 0 82 146V174Z" />
+      <path id="p-tl" d="M26 82A82 82 0 0 1 108 0V28A54 54 0 0 0 54 82H26Z" />
+      <circle id="p-core" cx="100" cy="100" r="27" />
+    </defs>
+  </svg>
+
+  <main class="slide">
+    <div class="slide-inner">
+      <h1>The Prima Core &amp; Forward Turbine</h1>
+      <div class="turbine-layout">
+        <div class="card turbine-stage">
+          <svg class="turbine-mark" viewBox="-26 -26 252 252" role="img" aria-label="Clockwise Prima turbine blades highlighted with a thin stroke around the Prima Core">
+            <!-- Thin clockwise orbital flow ring with directional arrowheads -->
+            <g class="turbine-blades">
+              <circle class="orbit-guide" cx="100" cy="100" r="112" />
+              <path d="M96 -16L104 -12L96 -8" fill="none" stroke="rgba(94, 206, 246, 0.72)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M216 96L212 104L208 96" fill="none" stroke="rgba(94, 206, 246, 0.72)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M104 216L96 212L104 208" fill="none" stroke="rgba(94, 206, 246, 0.72)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M-16 104L-12 96L-8 104" fill="none" stroke="rgba(94, 206, 246, 0.72)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Turbine blades highlighted with a crisp thin stroke -->
+              <use class="blade-highlight" href="#p-tr" fill="#3D7AF2" />
+              <use class="blade-highlight" href="#p-br" fill="#5ECEF6" />
+              <use class="blade-highlight" href="#p-bl" fill="#3D7AF2" />
+              <use class="blade-highlight" href="#p-tl" fill="#5ECEF6" />
+            </g>
+            <!-- Fixed Prima Core -->
+            <use href="#p-core" fill="#79D348" />
+          </svg>
+          <span class="direction-tag">↻ Clockwise Forward Rotation</span>
+        </div>
+
+        <div class="story-cards">
+          <div class="story-item">
+            <h2><span class="dot-chip" style="background:#79D348"></span>The Prima Core</h2>
+            <p>The green center dot is the fixed anchor shared by every Prima product. It stays still at the center, representing our common foundation, shared architecture, and unified brand identity.</p>
+          </div>
+          <div class="story-item">
+            <h2><span class="dot-chip" style="background:#3D7AF2"></span>The Forward Turbine</h2>
+            <p>Four stepped quarter-arcs interlock around the Core like precision turbine blades. Flipping their step direction to sweep clockwise turns static symmetry into forward momentum, driving the eye naturally left-to-right into the wordmark.</p>
+          </div>
+          <div class="story-item">
+            <h2><span class="dot-chip" style="background:#5ECEF6"></span>How It Works Together</h2>
+            <p>The Core provides stability while the turbine generates motion. Each blade represents connected software products working in concert around one shared core, turning a growing product family into an engine of continuous progress.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
