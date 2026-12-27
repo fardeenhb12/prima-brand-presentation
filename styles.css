@@ -798,6 +798,11 @@ body {
   opacity: 1;
 }
 
+.frame.s5-frame {
+  padding-top: var(--stage-pad-y);
+  padding-bottom: var(--stage-pad-y);
+}
+
 .s5-bridge-stage {
   position: relative;
   width: 100%;
@@ -807,18 +812,28 @@ body {
 }
 
 .s5-cloud-lockup {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
   gap: clamp(22px, 3.2vh, 38px);
   text-align: center;
 }
 
 .logo-primacloud-hero {
-  width: clamp(320px, 52vw, 660px);
+  display: block;
+  margin-inline: auto;
+  width: min(100%, clamp(260px, 52vw, 660px));
   height: auto;
   overflow: visible;
   filter: drop-shadow(0 20px 48px rgba(0, 0, 0, 0.36));
+  transform: translateX(0);
+  transition: transform 680ms var(--ease-calm) 360ms;
+}
+
+.scene-5.is-cloud .logo-primacloud-hero {
+  transform: translateX(-3.5%);
 }
 
 /* Prima turbine arcs centered at (613, 100) in the 1226x200 coordinate space */
@@ -883,8 +898,12 @@ body {
 }
 
 .s5-copy {
+  width: 100%;
+  margin-inline: auto;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   gap: 8px;
   opacity: 0;
   transform: translateY(14px);
@@ -899,6 +918,7 @@ body {
 
 .s5-title {
   margin: 0;
+  padding-left: 0.16em;
   font-size: clamp(2rem, 3.8vw, 3.2rem);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -3088,7 +3108,7 @@ body {
 
 /* Single-line PrimaCloud lockup sizing refinements */
 .logo-primacloud-hero {
-  width: clamp(320px, 52vw, 660px);
+  width: min(100%, clamp(260px, 52vw, 660px));
   height: auto;
 }
 
