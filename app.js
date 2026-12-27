@@ -56,8 +56,8 @@
       title: "Bring the identity into everyday use",
       script:
         "“The identity moves from the brand story into the places people use the product. Across the application, browser, and devices, PrimaCloud remains recognisable through its symbol, typography, and colour.”",
-      cue: "Pause on each moment: One Platform → Desktop → Mobile → App Icon & Favicon → Loaders.",
-      stops: [0.10, 0.30, 0.50, 0.70, 0.90],
+      cue: "Pause on each moment: One Platform → Desktop → App Icon & Favicon → Loaders.",
+      stops: [0.12, 0.38, 0.64, 0.88],
     },
     {
       id: 8,
@@ -406,11 +406,10 @@
 
   function updateScene7(p) {
     let m = 0;
-    if (p < 0.20) m = 0;
-    else if (p < 0.40) m = 1;
-    else if (p < 0.60) m = 2;
-    else if (p < 0.80) m = 3;
-    else m = 4;
+    if (p < 0.25) m = 0;
+    else if (p < 0.50) m = 1;
+    else if (p < 0.75) m = 2;
+    else m = 3;
 
     s7Panels.forEach((panel, i) => {
       panel.classList.toggle("is-active", i === m);
