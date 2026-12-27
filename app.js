@@ -64,7 +64,7 @@
       title: "Present the shared visual language",
       script:
         "“The identity extends beyond the logo. Colour, shapes derived from the symbols, and Gilroy typography create a consistent visual language across brand communications and product experiences.”",
-      cue: "Show the palette, symbols, shapes, and type. Open Choose a direction. Compare the Projects screen in Prima Neon and Daylight Cobalt, then ask which direction the client wants to develop.",
+      cue: "Show the palette, symbols, shapes, and type. Open Choose a direction. Compare the Projects screen in Prima Neon and Carbon & Signal, then ask which direction the client wants to develop.",
       stops: [0.12, 0.38, 0.64, 0.88],
     },
     {
@@ -599,48 +599,6 @@
         chipBg: "#EAEFFF",
       },
     },
-    daylight: {
-      swatches: {
-        white: ["#EEF4FD", "R238 G244 B253", "Ice Surface · Canvas"],
-        cyan: ["#0EA5E9", "R14 G165 B233", "Sky Electric · Motion"],
-        navy: ["#16191B", "R22 G25 B27", "Obsidian · Editorial Ink"],
-        green: ["#FF6430", "R255 G100 B48", "Signal Orange · Prima Core"],
-        blue: ["#0055FF", "R0 G85 B255", "Electric Cobalt · Primary"],
-      },
-      stops: ["#FF6430", "#0EA5E9", "#0055FF", "#16191B"],
-      coreRule: [
-        "Dark badges & accents · #FF6430",
-        "5.6:1 contrast on Obsidian #16191B",
-        "White & Ice canvas · #FF6430 Core",
-        "3.1:1 graphic contrast — engineered for daylight-first UI",
-      ],
-      webapp: {
-        railWordmark: "#142039",
-        railLogoBlue: "#0055D8",
-        divider: "#D6E1EF",
-        sectionFill: "#F1F5FB",
-        mutedText: "#536276",
-        bodyText: "#29394F",
-        accountInk: "#142039",
-        ink: "#16191B",
-        sidebarBg: "#EFF4FB",
-        sidebarLine: "#CBD8E7",
-        inputBg: "#FFFFFF",
-        inputBorder: "#C4D1E1",
-        activePill: "#0055FF",
-        core: "#FF6430",
-        accentCyan: "#FFFFFF",
-        primary: "#0055FF",
-        blockSecondary: "#16191B",
-        blockTertiary: "#EA580C",
-        logoPrimary: "#0055FF",
-        logoCyan: "#0EA5E9",
-        sidebarIcon: "#526780",
-        sidebarMuted: "#51647B",
-        sidebarLabel: "#2B405B",
-        chipBg: "#EEF4FD",
-      },
-    },
     carbon: {
       swatches: {
         white: ["#F5F5F2", "R245 G245 B242", "Warm Alabaster · Ink"],
@@ -683,51 +641,9 @@
         chipBg: "#E6F7F5",
       },
     },
-    iris: {
-      swatches: {
-        white: ["#F1EFF9", "R241 G239 B249", "Iris Mist · Surface"],
-        cyan: ["#8B7BFF", "R139 G123 B255", "Periwinkle · Motion"],
-        navy: ["#141126", "R20 G17 B38", "Deep Plum Ink · Anchor"],
-        green: ["#00B87C", "R0 G184 B124", "Vivid Mint · Prima Core"],
-        blue: ["#5B3DF5", "R91 G61 B245", "Electric Iris · Primary"],
-      },
-      stops: ["#00B87C", "#8B7BFF", "#5B3DF5", "#141126"],
-      coreRule: [
-        "Deep Plum badges · #2EE6A6",
-        "12.9:1 contrast on Deep Plum #141126",
-        "Warm Alabaster UI · #00B87C Core",
-        "3.1:1+ graphic contrast — flagship modern product palette",
-      ],
-      webapp: {
-        railWordmark: "#301D60",
-        railLogoBlue: "#6242C4",
-        divider: "#DED9EA",
-        sectionFill: "#F5F2F9",
-        mutedText: "#645873",
-        bodyText: "#40324E",
-        accountInk: "#301D60",
-        ink: "#141126",
-        sidebarBg: "#F2EFF9",
-        sidebarLine: "#D9D1E7",
-        inputBg: "#FFFDFF",
-        inputBorder: "#D2C9E3",
-        activePill: "#36257D",
-        core: "#2EE6A6",
-        accentCyan: "#A78BFA",
-        primary: "#5B3DF5",
-        blockSecondary: "#2E2163",
-        blockTertiary: "#008F61",
-        logoPrimary: "#5B3DF5",
-        logoCyan: "#8B7BFF",
-        sidebarIcon: "#6A5888",
-        sidebarMuted: "#635475",
-        sidebarLabel: "#49385F",
-        chipBg: "#F1EFF9",
-      },
-    },
   };
 
-  const THEME_ORDER = ["neon", "daylight", "carbon", "iris"];
+  const THEME_ORDER = ["neon", "carbon"];
   const themeBtns = Array.from(document.querySelectorAll(".theme-btn"));
   const ccrDarkTitle = document.getElementById("ccr-dark-title");
   const ccrDarkSub = document.getElementById("ccr-dark-sub");
@@ -888,9 +804,9 @@
     palLayer.setAttribute("aria-hidden", "true");
     const swatchOrder = [
       [sw.white[0], sw.navy[0]],
-      [sw.cyan[0], key === "daylight" || key === "iris" ? "#FFFFFF" : sw.navy[0]],
+      [sw.cyan[0], sw.navy[0]],
       [sw.blue[0], "#FFFFFF"],
-      [sw.green[0], key === "daylight" || key === "iris" ? "#FFFFFF" : sw.navy[0]],
+      [sw.green[0], sw.navy[0]],
       [sw.navy[0], "#FFFFFF"],
     ];
     palLayer.innerHTML = `
@@ -922,8 +838,8 @@
     const shpLayer = document.createElement("div");
     shpLayer.className = "cmp-layer cmp-shapes";
     shpLayer.setAttribute("aria-hidden", "true");
-    const shpBg = isDark ? sw.navy[0] : (key === "daylight" ? "#FFFFFF" : "#FAF9F7");
-    const shpNeutral = isDark ? sw.white[0] : sw.navy[0];
+    const shpBg = sw.navy[0];
+    const shpNeutral = sw.white[0];
     shpLayer.style.background = shpBg;
     shpLayer.innerHTML = `
       <svg viewBox="0 0 420 164" fill="none">

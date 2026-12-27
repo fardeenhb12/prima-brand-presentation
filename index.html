@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Prima &amp; PrimaCloud — Brand Presentation</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='44' fill='%231D2659'/%3E%3Cg transform='translate(20 20) scale(0.8)'%3E%3Cpath d='M118 26A82 82 0 0 1 200 108H172A54 54 0 0 0 118 54V26Z' fill='%234E63D9'/%3E%3Cpath d='M174 118A82 82 0 0 1 92 200V172A54 54 0 0 0 146 118H174Z' fill='%237C93FF'/%3E%3Cpath d='M82 174A82 82 0 0 1 0 92H28A54 54 0 0 0 82 146V174Z' fill='%234E63D9'/%3E%3Cpath d='M26 82A82 82 0 0 1 108 0V28A54 54 0 0 0 54 82H26Z' fill='%237C93FF'/%3E%3Ccircle cx='100' cy='100' r='27' fill='%236FF24B'/%3E%3C/g%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body data-theme="neon">
   <!-- Reusable exact SVG symbol & wordmark definitions (1:1 geometry from updated Prima.svg and PrimaCloud.svg) -->
@@ -1003,23 +1003,15 @@
     </section>
   </main>
 
-  <!-- Live 4-World Brand Theme Switcher (T to cycle) -->
+  <!-- Live 2-World Brand Theme Switcher (T to toggle) -->
   <div class="theme-switcher" id="theme-switcher" role="group" aria-label="Brand theme comparison">
     <button type="button" class="theme-btn is-active" data-theme-choice="neon" aria-pressed="true" title="Prima Neon — Space Indigo, Slate Indigo & Laser Green (T)">
       <span class="theme-dots" aria-hidden="true"><i style="background:#1D2659"></i><i style="background:#4E63D9"></i><i style="background:#6FF24B"></i></span>
       <span>Prima Neon</span>
     </button>
-    <button type="button" class="theme-btn" data-theme-choice="daylight" aria-pressed="false" title="Daylight Cobalt — White-First Editorial (T)">
-      <span class="theme-dots" aria-hidden="true"><i style="background:#FFFFFF"></i><i style="background:#0055FF"></i><i style="background:#FF6430"></i></span>
-      <span>Daylight Cobalt</span>
-    </button>
     <button type="button" class="theme-btn" data-theme-choice="carbon" aria-pressed="false" title="Carbon & Signal — Non-Blue Matte Dark (T)">
       <span class="theme-dots" aria-hidden="true"><i style="background:#111315"></i><i style="background:#0D9488"></i><i style="background:#CBFF4D"></i></span>
       <span>Carbon &amp; Signal</span>
-    </button>
-    <button type="button" class="theme-btn" data-theme-choice="iris" aria-pressed="false" title="Studio Iris — Warm Alabaster, Electric Iris & Vivid Mint (T)">
-      <span class="theme-dots" aria-hidden="true"><i style="background:#FAF9F7"></i><i style="background:#5B3DF5"></i><i style="background:#00B87C"></i></span>
-      <span>Studio Iris</span>
     </button>
   </div>
 
@@ -1071,7 +1063,7 @@
 
   <dialog id="palette-comparison" aria-labelledby="compare-title">
     <div class="comparison-header"><h2 id="compare-title">Which direction should we develop?</h2><form method="dialog"><button>Close</button></form></div>
-    <p class="direction-note"><strong>We recommend Prima Neon.</strong> Its navy field and bright Core connect the opening reveal to the workspace. Daylight Cobalt shows the same identity on a light navigation surface.</p>
+    <p class="direction-note"><strong>We recommend Prima Neon.</strong> Its Space Indigo field and Laser Green Core connect the opening reveal to the workspace. Carbon &amp; Signal offers a non-blue matte obsidian alternative with Deep Teal and Signal Neon.</p>
     <div class="comparison-views" aria-label="Comparison preview">
       <button data-preview="desktop" aria-pressed="true">Desktop screen</button>
       <button data-preview="identity" aria-pressed="false">Brand reveal</button>
@@ -1104,6 +1096,6 @@
       <div class="viewer-canvas"><object id="viewer-art" type="image/svg+xml" tabindex="-1" aria-label="PrimaCloud desktop screen"></object></div>
     </div>
   </dialog>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

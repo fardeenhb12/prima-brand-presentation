@@ -102,44 +102,6 @@
 }
 
 /* ==========================================================================
-   THEME 2: DAYLIGHT COBALT (White-First Editorial · Lukit Reference)
-   Pure White #FFFFFF, Ice #EEF4FD, Obsidian #16191B, Cobalt #0055FF, Orange #FF6430
-   ========================================================================== */
-body[data-theme="daylight"] {
-  --navy: #FFFFFF;
-  --navy-deep: #EEF4FD;
-  --blue: #0055FF;
-  --blue-bright: #0055FF;
-  --cloud-blue: #0055FF;
-  --cyan: #3B82F6;
-  --cyan-bright: #0EA5E9;
-  --cloud-cyan: #0EA5E9;
-  --green: #FF6430;
-  --green-core: #FF6430;
-  --core-on-light: #FF6430;
-  --core-glow: rgba(255, 100, 48, 0.34);
-  --spectrum-mid: #0EA5E9;
-  --spectrum-end: #16191B;
-  --cloud-white: #16191B;
-  --white: #16191B;
-
-  --wordmark-ink: #16191B;
-  --mark-neutral: #16191B;
-  --s1-arc-primary: #0055FF;
-  --s1-arc-secondary: #0EA5E9;
-  --s1-core-ink: #FF6430;
-  --s5-arc-primary: #0055FF;
-  --s5-arc-secondary: #0EA5E9;
-
-  --ink-muted: #475569;
-  --ink-subtle: #64748B;
-  --line-subtle: rgba(22, 25, 27, 0.12);
-  --line-strong: rgba(22, 25, 27, 0.24);
-  background: #FFFFFF;
-  color: #16191B;
-}
-
-/* ==========================================================================
    THEME 3: CARBON & SIGNAL (Non-Blue Matte Dark · Industrial Modern Tech)
    Obsidian #111315, Deep Teal #0D9488, Mint #2DD4BF, Signal Neon #CBFF4D, Alabaster #F5F5F2
    ========================================================================== */
@@ -177,67 +139,7 @@ body[data-theme="carbon"] {
   color: #F5F5F2;
 }
 
-/* ==========================================================================
-   THEME 4: STUDIO IRIS (Surprise Light-First Modern Flagship SaaS)
-   Warm Alabaster #FAF9F7, Iris Mist #F1EFF9, Deep Plum #141126, Electric Iris #5B3DF5, Periwinkle #8B7BFF, Vivid Mint #00B87C
-   ========================================================================== */
-body[data-theme="iris"] {
-  --navy: #FAF9F7;
-  --navy-deep: #F1EFF9;
-  --blue: #5B3DF5;
-  --blue-bright: #5B3DF5;
-  --cloud-blue: #5B3DF5;
-  --cyan: #8B7BFF;
-  --cyan-bright: #8B7BFF;
-  --cloud-cyan: #8B7BFF;
-  --green: #00B87C;
-  --green-core: #00B87C;
-  --core-on-light: #00B87C;
-  --core-glow: rgba(0, 184, 124, 0.34);
-  --spectrum-mid: #8B7BFF;
-  --spectrum-end: #141126;
-  --cloud-white: #141126;
-  --white: #141126;
-
-  --wordmark-ink: #141126;
-  --mark-neutral: #141126;
-  --s1-arc-primary: #5B3DF5;
-  --s1-arc-secondary: #8B7BFF;
-  --s1-core-ink: #00B87C;
-  --s5-arc-primary: #5B3DF5;
-  --s5-arc-secondary: #8B7BFF;
-
-  --ink-muted: #453E66;
-  --ink-subtle: #665E85;
-  --line-subtle: rgba(20, 17, 38, 0.12);
-  --line-strong: rgba(20, 17, 38, 0.24);
-  background: #FAF9F7;
-  color: #141126;
-}
-
 /* Theme-native backgrounds (Non-Blue & White-First worlds replace blue 3D renders) */
-body[data-theme="daylight"] .bg-prima-hero,
-body[data-theme="daylight"] .bg-primacloud-hero {
-  background:
-    radial-gradient(60% 56% at 82% 16%, rgba(0, 85, 255, 0.08) 0%, transparent 65%),
-    radial-gradient(48% 48% at 14% 84%, rgba(255, 100, 48, 0.07) 0%, transparent 65%),
-    linear-gradient(180deg, #FFFFFF 0%, #EEF4FD 100%);
-}
-body[data-theme="daylight"] .bg-primacloud-vignette { background: none; }
-body[data-theme="daylight"] .bg-deep-radial,
-body[data-theme="daylight"] .bg-navy-clean,
-body[data-theme="daylight"] .bg-navy-mesh,
-body[data-theme="daylight"] .bg-close-radial {
-  background:
-    radial-gradient(56% 50% at 84% 14%, rgba(0, 85, 255, 0.06) 0%, transparent 68%),
-    #FFFFFF;
-}
-body[data-theme="daylight"] .bg-breakdown {
-  background:
-    radial-gradient(54% 44% at 16% 12%, rgba(0, 85, 255, 0.07) 0%, transparent 68%),
-    radial-gradient(48% 42% at 86% 88%, rgba(255, 100, 48, 0.06) 0%, transparent 68%),
-    #EEF4FD;
-}
 
 body[data-theme="carbon"] .bg-prima-hero,
 body[data-theme="carbon"] .bg-primacloud-hero {
@@ -262,28 +164,6 @@ body[data-theme="carbon"] .bg-breakdown {
     linear-gradient(180deg, #181C20 0%, #0E1013 100%);
 }
 
-body[data-theme="iris"] .bg-prima-hero,
-body[data-theme="iris"] .bg-primacloud-hero {
-  background:
-    radial-gradient(58% 54% at 82% 18%, rgba(91, 61, 245, 0.1) 0%, transparent 65%),
-    radial-gradient(46% 46% at 16% 84%, rgba(0, 184, 124, 0.08) 0%, transparent 65%),
-    linear-gradient(180deg, #FAF9F7 0%, #F1EFF9 100%);
-}
-body[data-theme="iris"] .bg-primacloud-vignette { background: none; }
-body[data-theme="iris"] .bg-deep-radial,
-body[data-theme="iris"] .bg-navy-clean,
-body[data-theme="iris"] .bg-navy-mesh,
-body[data-theme="iris"] .bg-close-radial {
-  background:
-    radial-gradient(56% 50% at 84% 14%, rgba(91, 61, 245, 0.07) 0%, transparent 68%),
-    #FAF9F7;
-}
-body[data-theme="iris"] .bg-breakdown {
-  background:
-    radial-gradient(52% 44% at 16% 12%, rgba(91, 61, 245, 0.08) 0%, transparent 68%),
-    radial-gradient(48% 42% at 86% 88%, rgba(0, 184, 124, 0.07) 0%, transparent 68%),
-    #F1EFF9;
-}
 
 /* Carbon & Signal (Non-Blue Dark) surface overrides — remove all residual navy/blue */
 body[data-theme="carbon"] .hud,
@@ -340,244 +220,8 @@ body[data-theme="carbon"] .chapter-list button.is-active {
   border-color: rgba(45, 212, 191, 0.45);
 }
 
-/* Light-mode surface & UI chrome adaptation (Daylight Cobalt & Studio Iris) */
-body[data-theme="daylight"] .hud,
-body[data-theme="daylight"] .theme-switcher,
-body[data-theme="daylight"] .drawer,
-body[data-theme="iris"] .hud,
-body[data-theme="iris"] .theme-switcher,
-body[data-theme="iris"] .drawer {
-  background: rgba(255, 255, 255, 0.92);
-  border-color: var(--line-subtle);
-  color: var(--white);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
-}
-
-body[data-theme="daylight"] .theme-btn.is-active,
-body[data-theme="iris"] .theme-btn.is-active {
-  background: rgba(20, 17, 38, 0.08);
-  color: var(--white);
-}
-
-body[data-theme="daylight"] .theme-btn:hover,
-body[data-theme="iris"] .theme-btn:hover,
-body[data-theme="daylight"] .hud-btn:hover,
-body[data-theme="daylight"] .hud-icon-btn:hover,
-body[data-theme="iris"] .hud-btn:hover,
-body[data-theme="iris"] .hud-icon-btn:hover,
-body[data-theme="daylight"] .chapter-list button:hover,
-body[data-theme="iris"] .chapter-list button:hover {
-  background: rgba(20, 17, 38, 0.06);
-}
-
-body[data-theme="daylight"] .hud-btn[aria-expanded="true"],
-body[data-theme="daylight"] .chapter-list button.is-active,
-body[data-theme="iris"] .hud-btn[aria-expanded="true"],
-body[data-theme="iris"] .chapter-list button.is-active {
-  background: var(--navy-deep);
-  border-color: var(--blue);
-  color: var(--blue);
-}
-
-body[data-theme="daylight"] .hud-dot,
-body[data-theme="iris"] .hud-dot {
-  background: rgba(20, 17, 38, 0.22);
-}
-
-body[data-theme="daylight"] .hud-dot:hover,
-body[data-theme="iris"] .hud-dot:hover {
-  background: rgba(20, 17, 38, 0.55);
-}
-
-body[data-theme="daylight"] .hud-dot.is-active,
-body[data-theme="iris"] .hud-dot.is-active {
-  background: var(--green-core);
-}
-
-body[data-theme="daylight"] .s3-turbine-visual,
-body[data-theme="daylight"] .s3-step-card,
-body[data-theme="daylight"] .h-node,
-body[data-theme="daylight"] .op-module,
-body[data-theme="daylight"] .op-hub,
-body[data-theme="daylight"] .mock-compact-card,
-body[data-theme="daylight"] .s9-stage-card,
-body[data-theme="daylight"] .shapes-sheet,
-body[data-theme="daylight"] .type-sheet,
-body[data-theme="iris"] .s3-turbine-visual,
-body[data-theme="iris"] .s3-step-card,
-body[data-theme="iris"] .h-node,
-body[data-theme="iris"] .op-module,
-body[data-theme="iris"] .op-hub,
-body[data-theme="iris"] .mock-compact-card,
-body[data-theme="iris"] .s9-stage-card,
-body[data-theme="iris"] .shapes-sheet,
-body[data-theme="iris"] .type-sheet {
-  background: #FFFFFF;
-  border-color: var(--line-subtle);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.06);
-}
-
-body[data-theme="daylight"] .op-mod-icon,
-body[data-theme="iris"] .op-mod-icon {
-  background: var(--navy-deep);
-  border-color: var(--line-subtle);
-}
-
-body[data-theme="daylight"] .op-hub-ring,
-body[data-theme="iris"] .op-hub-ring {
-  border-color: var(--line-subtle);
-}
-
-/* Light-mode Desktop & Browser Chrome */
-body[data-theme="daylight"] .mock-desktop,
-body[data-theme="iris"] .mock-desktop,
-body[data-theme="daylight"] .mock-browser-chrome,
-body[data-theme="iris"] .mock-browser-chrome {
-  background: #FFFFFF;
-  border-color: var(--line-subtle);
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.1);
-}
-
-body[data-theme="daylight"] .mock-desktop-bar,
-body[data-theme="iris"] .mock-desktop-bar,
-body[data-theme="daylight"] .mock-browser-tabs,
-body[data-theme="iris"] .mock-browser-tabs {
-  background: var(--navy-deep);
-  border-color: var(--line-subtle);
-}
-
-body[data-theme="daylight"] .mock-dots i,
-body[data-theme="iris"] .mock-dots i {
-  background: rgba(20, 17, 38, 0.22);
-}
-
-body[data-theme="daylight"] .mock-address,
-body[data-theme="iris"] .mock-address,
-body[data-theme="daylight"] .mock-tab.active,
-body[data-theme="iris"] .mock-tab.active,
-body[data-theme="daylight"] .mock-browser-bar,
-body[data-theme="iris"] .mock-browser-bar {
-  background: #FFFFFF;
-  color: var(--white);
-}
-
-body[data-theme="daylight"] .mock-dock,
-body[data-theme="iris"] .mock-dock {
-  background: var(--navy-deep);
-  border-color: var(--line-subtle);
-}
-
-body[data-theme="daylight"] .dock-tile,
-body[data-theme="iris"] .dock-tile {
-  background: rgba(20, 17, 38, 0.08);
-}
-
-body[data-theme="daylight"] .mock-app-icon-dark,
-body[data-theme="daylight"] .dock-tile-prima {
-  background: linear-gradient(145deg, #212529 0%, #16191B 100%);
-  border-color: rgba(255, 255, 255, 0.14);
-}
-
-body[data-theme="iris"] .mock-app-icon-dark,
-body[data-theme="iris"] .dock-tile-prima {
-  background: linear-gradient(145deg, #221C42 0%, #141126 100%);
-  border-color: rgba(139, 123, 255, 0.34);
-}
-
-body[data-theme="daylight"] .s3-step-card.is-active,
-body[data-theme="iris"] .s3-step-card.is-active {
-  background: var(--navy-deep);
-  border-color: var(--blue);
-}
-
-body[data-theme="daylight"] .s3-blade,
-body[data-theme="iris"] .s3-blade {
-  stroke: rgba(255, 255, 255, 0.88);
-}
-
-body[data-theme="daylight"] .s7-pill,
-body[data-theme="daylight"] .s8-tab,
-body[data-theme="daylight"] .mock-screen-tab,
-body[data-theme="iris"] .s7-pill,
-body[data-theme="iris"] .s8-tab,
-body[data-theme="iris"] .mock-screen-tab {
-  background: rgba(20, 17, 38, 0.05);
-  border-color: var(--line-subtle);
-  color: var(--ink-muted);
-}
-
-body[data-theme="daylight"] .s7-pill:hover,
-body[data-theme="daylight"] .s8-tab:hover,
-body[data-theme="daylight"] .mock-screen-tab:hover,
-body[data-theme="iris"] .s7-pill:hover,
-body[data-theme="iris"] .s8-tab:hover,
-body[data-theme="iris"] .mock-screen-tab:hover {
-  background: rgba(20, 17, 38, 0.1);
-  color: var(--white);
-}
-
-body[data-theme="daylight"] .s7-pill.is-active,
-body[data-theme="daylight"] .s8-tab.is-active,
-body[data-theme="daylight"] .mock-screen-tab.is-active,
-body[data-theme="iris"] .s7-pill.is-active,
-body[data-theme="iris"] .s8-tab.is-active,
-body[data-theme="iris"] .mock-screen-tab.is-active {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: #FFFFFF;
-}
-
-body[data-theme="daylight"] .s8-supporting,
-body[data-theme="daylight"] .op-hub-caption,
-body[data-theme="iris"] .s8-supporting,
-body[data-theme="iris"] .op-hub-caption {
-  color: var(--blue);
-}
-
-body[data-theme="daylight"] .s7-caption,
-body[data-theme="iris"] .s7-caption,
-body[data-theme="daylight"] .h-future .h-name,
-body[data-theme="iris"] .h-future .h-name,
-body[data-theme="daylight"] .s1-tagline,
-body[data-theme="iris"] .s1-tagline,
-body[data-theme="daylight"] .scroll-cue,
-body[data-theme="iris"] .scroll-cue {
-  color: var(--ink-muted);
-}
-
-body[data-theme="daylight"] .tw:hover,
-body[data-theme="daylight"] .tw.is-active,
-body[data-theme="iris"] .tw:hover,
-body[data-theme="iris"] .tw.is-active {
-  background: rgba(20, 17, 38, 0.06);
-  color: var(--white);
-}
-
-body[data-theme="daylight"] .swatch-white { background: #EEF4FD; color: #16191B; }
-body[data-theme="daylight"] .swatch-cyan  { background: #0EA5E9; color: #FFFFFF; }
-body[data-theme="daylight"] .swatch-green { background: #FF6430; color: #FFFFFF; }
-body[data-theme="daylight"] .swatch-blue  { background: #0055FF; color: #FFFFFF; }
-body[data-theme="daylight"] .swatch-navy  { background: #16191B; color: #FFFFFF; }
-
-body[data-theme="iris"] .swatch-white { background: #F1EFF9; color: #141126; }
-body[data-theme="iris"] .swatch-cyan  { background: #8B7BFF; color: #FFFFFF; }
-body[data-theme="iris"] .swatch-green { background: #00B87C; color: #FFFFFF; }
-body[data-theme="iris"] .swatch-blue  { background: #5B3DF5; color: #FFFFFF; }
-body[data-theme="iris"] .swatch-navy  { background: #141126; color: #FAF9F7; }
-
-body[data-theme="daylight"] .pt-navy { background: #16191B; }
-body[data-theme="iris"] .pt-navy { background: #141126; }
-body[data-theme="iris"] .ccr-dark { background: #141126; }
-body[data-theme="iris"] .ccr-dark .ccr-dot { background: #2EE6A6; }
-
-body[data-theme="daylight"] .mob-hero-stage {
-  background: linear-gradient(180deg, #0055FF 0%, #3B82F6 54%, #93C5FD 100%);
-}
 body[data-theme="carbon"] .mob-hero-stage {
   background: linear-gradient(180deg, #0D9488 0%, #14B8A6 52%, #5EEAD4 100%);
-}
-body[data-theme="iris"] .mob-hero-stage {
-  background: linear-gradient(180deg, #5B3DF5 0%, #7C5CFA 54%, #C4B5FD 100%);
 }
 
 /* Scene 8 Two-Tier Core Contrast Rule bar */
@@ -607,7 +251,6 @@ body[data-theme="iris"] .mob-hero-stage {
 }
 
 body[data-theme="carbon"] .ccr-dark { background: #111315; }
-body[data-theme="daylight"] .ccr-dark { background: #16191B; }
 
 .ccr-light {
   background: #FFFFFF;
@@ -3601,12 +3244,8 @@ body[data-theme] :is(.s3-turbine-visual, .s9-stage-card, .h-master) { background
   .s4-frame { display: grid; grid-template-columns: .84fr 1.16fr; align-items: center; }
   .s4-heading { font-size: clamp(48px,5.2vw,84px); line-height: 1.01; text-align: left; letter-spacing: -.055em; }
 }
-body[data-theme="daylight"] .bg-prima-hero { background: url("Artwork/Prima-Reveal-daylight.webp") center / cover no-repeat; }
 body[data-theme="carbon"] .bg-prima-hero { background: url("Artwork/Prima-Reveal-carbon.webp") center / cover no-repeat; }
-body[data-theme="iris"] .bg-prima-hero { background: url("Artwork/Prima-Reveal-iris.webp") center / cover no-repeat; }
-body[data-theme="daylight"] .bg-primacloud-hero { background: url("Artwork/PrimaCloud-Reveal-daylight.webp") center / cover no-repeat; }
 body[data-theme="carbon"] .bg-primacloud-hero { background: url("Artwork/PrimaCloud-Reveal-carbon.webp") center / cover no-repeat; }
-body[data-theme="iris"] .bg-primacloud-hero { background: url("Artwork/PrimaCloud-Reveal-iris.webp") center / cover no-repeat; }
 
 /* The studio shots share one camera frame so changing applications feels continuous. */
 .s7-frame { padding-top: max(62px,6vh); gap: 10px; }
@@ -3622,8 +3261,6 @@ body[data-theme="iris"] .bg-primacloud-hero { background: url("Artwork/PrimaClou
 }
 .studio-image { position:absolute; inset:0; width:100%; height:100%; }
 body[data-theme="carbon"] { --photo-hue:-45deg; --studio-hue:134deg; }
-body[data-theme="iris"] { --photo-hue:44deg; --studio-hue:222deg; }
-body[data-theme="daylight"] { --photo-hue:12deg; --studio-hue:192deg; }
 .phone-shot .studio-image,.icon-shot .studio-image { filter:hue-rotate(var(--photo-hue,0deg)); }
 .laptop-set { width:140%; aspect-ratio:1; position:absolute; left:-20%; top:-80%; }
 .laptop-set .studio-image { background:url("Artwork/PrimaCloud-Laptop-v01.png") center/cover; filter:hue-rotate(var(--studio-hue,190deg)) saturate(.92); }
@@ -3781,8 +3418,6 @@ body[data-theme="daylight"] { --photo-hue:12deg; --studio-hue:192deg; }
 .sample-art {display:grid;place-items:center;aspect-ratio:2.55;background:linear-gradient(180deg,rgba(18,24,59,.74),rgba(18,24,59,.84)),center/cover url("assets/media/bg-primacloud-hero.jpg");}
 .sample-art svg {width:57%;}
 [data-palette="neon"] .sample-art svg {filter:drop-shadow(0 6px 18px rgba(0,0,0,.42));}
-[data-palette="daylight"] .sample-art {background:center/cover url("Artwork/PrimaCloud-Reveal-daylight.webp");}
-[data-palette="iris"] .sample-art {background:center/cover url("Artwork/PrimaCloud-Reveal-iris.webp");}
 [data-palette="carbon"] .sample-art {background:center/cover url("Artwork/PrimaCloud-Reveal-carbon.webp");}
 .sample-footer {padding:12px;}
 .sample-action {font-size:.8rem;}
@@ -3799,9 +3434,7 @@ body[data-theme="daylight"] { --photo-hue:12deg; --studio-hue:192deg; }
 
 /* Keep a legible logo surface while the comparison artwork loads. */
 .sample-art {background-color:#1D2659;}
-[data-palette="daylight"] .sample-art {background-color:#eef4fd;}
 [data-palette="carbon"] .sample-art {background-color:#111315;}
-[data-palette="iris"] .sample-art {background-color:#f1eff9;}
 
 .scene-7:not(.application-visible) .launch-mark * {animation-play-state:paused;}
 
