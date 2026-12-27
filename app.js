@@ -559,44 +559,44 @@
   const THEMES = {
     neon: {
       swatches: {
-        white: ["#F4F6FA", "R244 G246 B250", "Cloud White · Canvas"],
-        cyan: ["#53CCF2", "R83 G204 B242", "Sky Cyan · Motion"],
-        navy: ["#090E3E", "R9 G14 B62", "Deep Navy · Anchor"],
-        green: ["#CBFF4D", "R203 G255 B77", "Signal Neon · Prima Core"],
-        blue: ["#2E6BE0", "R46 G107 B224", "Prima Blue · Primary"],
+        white: ["#F2F5FF", "R242 G245 B255", "Ice Mist · Canvas"],
+        cyan: ["#7C93FF", "R124 G147 B255", "Periwinkle Sky · Motion"],
+        navy: ["#1D2659", "R29 G38 B89", "Space Indigo · Anchor"],
+        green: ["#6FF24B", "R111 G242 B75", "Laser Green · Prima Core"],
+        blue: ["#4E63D9", "R78 G99 B217", "Slate Indigo · Primary"],
       },
-      stops: ["#CBFF4D", "#53CCF2", "#2E6BE0", "#090E3E"],
+      stops: ["#6FF24B", "#7C93FF", "#4E63D9", "#1D2659"],
       coreRule: [
-        "Dark surfaces & dark pills · #CBFF4D",
-        "15.1:1 contrast — full Signal Neon intensity",
-        "White & light UI · #16A34A companion",
-        "Steps to optical emerald on white (or seat #CBFF4D in a dark badge)",
+        "Dark surfaces & dark pills · #6FF24B",
+        "11.2:1 contrast on Space Indigo #1D2659 — full Laser Green energy",
+        "White & light UI · #1E9E3E companion",
+        "Steps to optical emerald on white (or seat #6FF24B in a dark badge)",
       ],
       webapp: {
         railWordmark: "#FFFFFF",
-        railLogoBlue: "#4D91FF",
-        divider: "#E6EDF8",
-        sectionFill: "#F2F6FC",
-        mutedText: "#536181",
-        bodyText: "#303D62",
+        railLogoBlue: "#7C93FF",
+        divider: "#E3E8F9",
+        sectionFill: "#F2F5FF",
+        mutedText: "#56608C",
+        bodyText: "#313A69",
         accountInk: "#FFFFFF",
-        ink: "#090E3E",
-        sidebarBg: "#090E3E",
-        sidebarLine: "#19225C",
-        inputBg: "#121A54",
-        inputBorder: "#242E6E",
-        activePill: "#1A2B6E",
-        core: "#CBFF4D",
-        accentCyan: "#53CCF2",
-        primary: "#2E6BE0",
-        blockSecondary: "#1E2B6D",
-        blockTertiary: "#1F8A4C",
-        logoPrimary: "#1B7BFF",
-        logoCyan: "#00D8FF",
-        sidebarIcon: "#8A99C4",
-        sidebarMuted: "#9AA6CC",
-        sidebarLabel: "#CBD4EC",
-        chipBg: "#EAF0FA",
+        ink: "#1D2659",
+        sidebarBg: "#1D2659",
+        sidebarLine: "#2C387A",
+        inputBg: "#161E47",
+        inputBorder: "#34428C",
+        activePill: "#2D3B87",
+        core: "#6FF24B",
+        accentCyan: "#7C93FF",
+        primary: "#4E63D9",
+        blockSecondary: "#2C3980",
+        blockTertiary: "#1E9E3E",
+        logoPrimary: "#4E63D9",
+        logoCyan: "#7C93FF",
+        sidebarIcon: "#98A4D6",
+        sidebarMuted: "#A5B0DE",
+        sidebarLabel: "#D8DFFA",
+        chipBg: "#EAEFFF",
       },
     },
     daylight: {
@@ -634,7 +634,7 @@
         blockSecondary: "#16191B",
         blockTertiary: "#EA580C",
         logoPrimary: "#0055FF",
-        logoCyan: "#007CAB",
+        logoCyan: "#0EA5E9",
         sidebarIcon: "#526780",
         sidebarMuted: "#51647B",
         sidebarLabel: "#2B405B",
@@ -718,7 +718,7 @@
         blockSecondary: "#2E2163",
         blockTertiary: "#008F61",
         logoPrimary: "#5B3DF5",
-        logoCyan: "#7961C1",
+        logoCyan: "#8B7BFF",
         sidebarIcon: "#6A5888",
         sidebarMuted: "#635475",
         sidebarLabel: "#49385F",
@@ -862,12 +862,15 @@
   const comparison = document.querySelector("#palette-comparison");
   for (const button of themeBtns) {
     const key = button.dataset.themeChoice;
-    const colors = THEMES[key].webapp;
+    const cfg = THEMES[key];
+    const colors = cfg.webapp;
+    const sw = cfg.swatches;
+    const isDark = ["neon", "carbon"].includes(key);
     const sample = document.querySelector("#palette-sample").content.firstElementChild.cloneNode(true);
     sample.dataset.palette = key;
     sample.querySelector("strong").textContent = button.textContent.trim();
     for (const [token,value] of Object.entries({blue:colors.logoPrimary,cyan:colors.logoCyan,core:colors.core,
-      ink:["neon","carbon"].includes(key) ? "#fff" : colors.ink})) {
+      ink:isDark ? "#fff" : colors.ink})) {
       sample.style.setProperty("--sample-" + token,value);
     }
     sample.addEventListener("click", () => { applyTheme(key); comparison.close(); });
@@ -878,7 +881,71 @@
     screen.tabIndex = -1;
     screen.setAttribute("aria-hidden", "true");
     screen.addEventListener("load", () => themeWebappSvg(key, screen));
-    card.append(sample, screen);
+
+    // Colour palette comparison layer
+    const palLayer = document.createElement("div");
+    palLayer.className = "cmp-layer cmp-palette";
+    palLayer.setAttribute("aria-hidden", "true");
+    const swatchOrder = [
+      [sw.white[0], sw.navy[0]],
+      [sw.cyan[0], key === "daylight" || key === "iris" ? "#FFFFFF" : sw.navy[0]],
+      [sw.blue[0], "#FFFFFF"],
+      [sw.green[0], key === "daylight" || key === "iris" ? "#FFFFFF" : sw.navy[0]],
+      [sw.navy[0], "#FFFFFF"],
+    ];
+    palLayer.innerHTML = `
+      <div class="cmp-swatches">${swatchOrder
+        .map(([bg, fg]) => `<span class="cmp-sw" style="background:${bg};color:${fg}"><em>${bg}</em></span>`)
+        .join("")}</div>
+      <div class="cmp-spec" style="background:linear-gradient(90deg,${cfg.stops[0]} 0%,${cfg.stops[1]} 36%,${cfg.stops[2]} 68%,${cfg.stops[3]} 100%)"></div>
+    `;
+
+    // Symbols on colour comparison layer (2x2 mini treatments)
+    const symLayer = document.createElement("div");
+    symLayer.className = "cmp-layer cmp-symbols";
+    symLayer.setAttribute("aria-hidden", "true");
+    const darkBg = sw.navy[0];
+    const secBg = cfg.stops[1];
+    const priBg = sw.blue[0];
+    const coreDot = colors.core;
+    const pPair = (a1, a2, dot, c1, c2, cdot) => `
+      <svg viewBox="0 0 200 200"><use href="#prima-arc-tr" fill="${a1}"/><use href="#prima-arc-br" fill="${a2}"/><use href="#prima-arc-bl" fill="${a1}"/><use href="#prima-arc-tl" fill="${a2}"/><use href="#prima-core-dot" fill="${dot}"/></svg>
+      <svg viewBox="0 -33 266 266"><use href="#cloud-arc-top" stroke="${c1}"/><use href="#cloud-arc-left" stroke="${c1}"/><use href="#cloud-arc-right" stroke="${c2}"/><use href="#cloud-core-dot" fill="${cdot}"/></svg>`;
+    symLayer.innerHTML = `
+      <div class="cmp-sym-tile" style="background:${darkBg}">${pPair(colors.logoPrimary, colors.logoCyan, coreDot, colors.logoPrimary, colors.logoCyan, coreDot)}</div>
+      <div class="cmp-sym-tile" style="background:${secBg}">${pPair(darkBg, darkBg, darkBg, darkBg, darkBg, darkBg)}</div>
+      <div class="cmp-sym-tile" style="background:linear-gradient(215deg,${darkBg} 0%,${priBg} 56%,${secBg} 100%)">${pPair("#FFFFFF", "#FFFFFF", "#FFFFFF", "#FFFFFF", "#FFFFFF", "#FFFFFF")}</div>
+      <div class="cmp-sym-tile" style="background:${priBg}">${pPair("#FFFFFF", "#FFFFFF", coreDot, "#FFFFFF", "#FFFFFF", coreDot)}</div>
+    `;
+
+    // Brand shapes comparison layer
+    const shpLayer = document.createElement("div");
+    shpLayer.className = "cmp-layer cmp-shapes";
+    shpLayer.setAttribute("aria-hidden", "true");
+    const shpBg = isDark ? sw.navy[0] : (key === "daylight" ? "#FFFFFF" : "#FAF9F7");
+    const shpNeutral = isDark ? sw.white[0] : sw.navy[0];
+    shpLayer.style.background = shpBg;
+    shpLayer.innerHTML = `
+      <svg viewBox="0 0 420 164" fill="none">
+        <g transform="translate(26 42) scale(0.4)">
+          <use href="#prima-arc-tr" fill="${colors.logoPrimary}"/>
+          <use href="#prima-arc-br" fill="${colors.logoCyan}"/>
+          <use href="#prima-arc-bl" fill="${colors.logoPrimary}"/>
+          <use href="#prima-arc-tl" fill="${colors.logoCyan}"/>
+          <use href="#prima-core-dot" fill="${sw.green[0]}"/>
+        </g>
+        <path d="M168 24A34 34 0 0 1 236 24H222A20 20 0 0 0 182 24Z" transform="translate(0 36)" fill="${shpNeutral}"/>
+        <path d="M254 58A34 34 0 0 1 288 24V38A20 20 0 0 0 268 58Z" fill="${colors.logoCyan}"/>
+        <circle cx="322" cy="41" r="14" fill="${sw.green[0]}"/>
+        <path d="M352 24A34 34 0 0 1 386 58H372A20 20 0 0 0 352 38Z" fill="${colors.logoPrimary}"/>
+        <circle cx="184" cy="116" r="14" fill="${colors.logoCyan}"/>
+        <path d="M220 132A34 34 0 0 1 288 132H274A20 20 0 0 0 234 132Z" fill="${sw.green[0]}"/>
+        <path d="M306 98A34 34 0 0 1 374 98H360A20 20 0 0 0 320 98Z" transform="rotate(180 340 115)" fill="${colors.logoPrimary}"/>
+        <circle cx="384" cy="116" r="11" fill="${shpNeutral}"/>
+      </svg>
+    `;
+
+    card.append(sample, screen, palLayer, symLayer, shpLayer);
     comparison.querySelector(".comparison-grid").append(card);
   }
   document.querySelector(".compare-toggle").addEventListener("click", () => {
