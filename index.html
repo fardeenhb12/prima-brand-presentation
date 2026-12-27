@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Prima &amp; PrimaCloud — Brand Presentation</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='44' fill='%231D2659'/%3E%3Cg transform='translate(20 20) scale(0.8)'%3E%3Cpath d='M118 26A82 82 0 0 1 200 108H172A54 54 0 0 0 118 54V26Z' fill='%234E63D9'/%3E%3Cpath d='M174 118A82 82 0 0 1 92 200V172A54 54 0 0 0 146 118H174Z' fill='%237C93FF'/%3E%3Cpath d='M82 174A82 82 0 0 1 0 92H28A54 54 0 0 0 82 146V174Z' fill='%234E63D9'/%3E%3Cpath d='M26 82A82 82 0 0 1 108 0V28A54 54 0 0 0 54 82H26Z' fill='%237C93FF'/%3E%3Ccircle cx='100' cy='100' r='27' fill='%236FF24B'/%3E%3C/g%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body data-theme="neon">
   <!-- Reusable exact SVG symbol & wordmark definitions (1:1 geometry from updated Prima.svg and PrimaCloud.svg) -->
@@ -261,7 +261,9 @@
               </div>
 
               <div class="h-node h-product h-future">
-                <div class="h-core-marker h-core-dashed" aria-hidden="true"></div>
+                <div class="h-future-orbit" aria-hidden="true">
+                  <span class="h-core-marker"></span>
+                </div>
                 <span class="h-name">Future products</span>
                 <span class="h-role">Room to grow</span>
                 <span class="h-example">e.g. PrimaDrive (future example)</span>
@@ -535,23 +537,150 @@
               
             </article>
 
-            <!-- Moment 2: App icon & Browser favicon -->
+            <!-- Moment 2: Studio App Icon, OS Dock & Browser Favicon -->
             <article class="s7-panel" data-moment="2" data-asset-slot="icon-favicon-mockup">
-<div class="product-shot icon-shot"><img class="studio-image" src="Artwork/PrimaCloud-Icon-Detail-v01.png" alt="PrimaCloud in a phone dock, browser address bar, and enlarged application icon."/><div class="icon-face"><svg viewBox="0 -33 266 266" aria-label="PrimaCloud dark app icon">
+              <div class="product-shot studio-shot studio-icon-shot">
+                <div class="studio-backdrop" aria-hidden="true"></div>
+                <div class="studio-icon-grid">
+                  <!-- Sculpted Hero App Icon -->
+                  <div class="studio-icon-hero">
+                    <div class="sculpted-app-icon">
+                      <svg viewBox="0 -33 266 266" role="img" aria-label="PrimaCloud dark app icon">
                         <use href="#cloud-arc-top" stroke="var(--cloud-blue)" />
                         <use href="#cloud-arc-left" stroke="var(--cloud-blue)" />
                         <use href="#cloud-arc-right" stroke="var(--cloud-cyan)" />
                         <use href="#cloud-core-dot" fill="var(--green-core)" />
-                      </svg></div><div class="browser-detail"><span><svg viewBox="0 -33 266 266" aria-label="PrimaCloud dark app icon">
-                        <use href="#cloud-arc-top" stroke="var(--cloud-blue)" />
-                        <use href="#cloud-arc-left" stroke="var(--cloud-blue)" />
-                        <use href="#cloud-arc-right" stroke="var(--cloud-cyan)" />
-                        <use href="#cloud-core-dot" fill="var(--green-core)" />
-                      </svg>primacloud.com/app</span></div></div>
+                      </svg>
+                      <span class="sculpted-badge" aria-hidden="true">12</span>
+                    </div>
+                    <span class="studio-micro-label">iOS &amp; macOS App Icon</span>
+                  </div>
+
+                  <!-- Right Column: Dock + Browser Tab & Address Bar -->
+                  <div class="studio-icon-stack">
+                    <div class="studio-surface-card studio-dock-card">
+                      <span class="studio-card-eyebrow">System Dock · Instant Recognition</span>
+                      <div class="studio-dock-pill" aria-label="PrimaCloud icon inside system dock">
+                        <span class="sd-tile sd-neutral" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M4 9.5h16" stroke="currentColor" stroke-width="1.6"/></svg></span>
+                        <span class="sd-tile sd-neutral" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M12 8.5V12l2.5 1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+                        <span class="sd-tile sd-prima" aria-label="PrimaCloud active in dock">
+                          <svg viewBox="0 -33 266 266" aria-hidden="true">
+                            <use href="#cloud-arc-top" stroke="var(--cloud-blue)" />
+                            <use href="#cloud-arc-left" stroke="var(--cloud-blue)" />
+                            <use href="#cloud-arc-right" stroke="var(--cloud-cyan)" />
+                            <use href="#cloud-core-dot" fill="var(--green-core)" />
+                          </svg>
+                        </span>
+                        <span class="sd-tile sd-neutral" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 17l4.5-4.5 3 3L19 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        <span class="sd-tile sd-neutral" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 7h12M6 12h12M6 17h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+                      </div>
+                    </div>
+
+                    <div class="studio-surface-card studio-browser-card">
+                      <span class="studio-card-eyebrow">Browser Tab &amp; 16px Favicon</span>
+                      <div class="studio-browser-shell">
+                        <div class="sb-tab-row">
+                          <span class="sb-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                          <span class="sb-tab sb-tab-active">
+                            <svg viewBox="0 -33 266 266" aria-hidden="true">
+                              <use href="#cloud-arc-top" stroke="var(--cloud-blue)" />
+                              <use href="#cloud-arc-left" stroke="var(--cloud-blue)" />
+                              <use href="#cloud-arc-right" stroke="var(--cloud-cyan)" />
+                              <use href="#cloud-core-dot" fill="var(--green-core)" />
+                            </svg>
+                            <span>PrimaCloud · Projects</span>
+                          </span>
+                          <span class="sb-tab sb-tab-dim">Q4 Forecast</span>
+                        </div>
+                        <div class="sb-address-bar">
+                          <svg viewBox="0 -33 266 266" aria-hidden="true">
+                            <use href="#cloud-arc-top" stroke="var(--cloud-blue)" />
+                            <use href="#cloud-arc-left" stroke="var(--cloud-blue)" />
+                            <use href="#cloud-arc-right" stroke="var(--cloud-cyan)" />
+                            <use href="#cloud-core-dot" fill="var(--green-core)" />
+                          </svg>
+                          <span>primacloud.com/app</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="s7-caption">App Icon &amp; Favicon: Engineered for small-scale clarity</span>
             </article>
 
-            <!-- Moment 3: Loader animations built from the Prima & PrimaCloud symbols (open, unboxed showcase) -->
-            <article class="s7-panel" data-moment="3" data-asset-slot="loader-animations">
+            <!-- Moment 3: Real-world Brand Touchpoints (Keynote cover, Executive Card, Light/Dark Badges) -->
+            <article class="s7-panel" data-moment="3" data-asset-slot="brand-touchpoints">
+              <div class="product-shot studio-shot studio-brand-shot">
+                <div class="studio-backdrop" aria-hidden="true"></div>
+                <div class="studio-brand-grid">
+                  <!-- Keynote / Sales Deck Cover -->
+                  <div class="bt-keynote-card">
+                    <div class="bt-keynote-arcs" aria-hidden="true">
+                      <svg viewBox="0 0 200 200">
+                        <use href="#prima-arc-tr" fill="var(--blue-bright)" />
+                        <use href="#prima-arc-br" fill="var(--cyan-bright)" />
+                        <use href="#prima-arc-bl" fill="var(--blue-bright)" />
+                        <use href="#prima-arc-tl" fill="var(--cyan-bright)" />
+                      </svg>
+                    </div>
+                    <div class="bt-keynote-top">
+                      <svg class="bt-keynote-logo" viewBox="0 0 1226 200" role="img" aria-label="PrimaCloud keynote cover">
+                        <use href="#cloud-arc-top" stroke="var(--cloud-blue)" />
+                        <use href="#cloud-arc-left" stroke="var(--cloud-blue)" />
+                        <use href="#cloud-arc-right" stroke="var(--cloud-cyan)" />
+                        <use href="#cloud-core-dot" fill="var(--green-core)" />
+                        <use href="#primacloud-wordmark" color="var(--wordmark-ink)" />
+                      </svg>
+                      <span class="bt-tag">Enterprise ERP</span>
+                    </div>
+                    <div class="bt-keynote-body">
+                      <strong>Operations,<br />around one core.</strong>
+                      <span>Sales Deck &amp; Keynote Cover</span>
+                    </div>
+                  </div>
+
+                  <!-- Right Column: Anodized Executive Pass + Light/Dark Web Header -->
+                  <div class="bt-side-stack">
+                    <div class="bt-access-card">
+                      <div class="bt-access-top">
+                        <svg class="bt-access-logo" viewBox="0 0 700 200" role="img" aria-label="Prima executive identity card">
+                          <use href="#prima-arc-tr" fill="var(--blue-bright)" />
+                          <use href="#prima-arc-br" fill="var(--cyan-bright)" />
+                          <use href="#prima-arc-bl" fill="var(--blue-bright)" />
+                          <use href="#prima-arc-tl" fill="var(--cyan-bright)" />
+                          <use href="#prima-core-dot" fill="var(--green-core)" />
+                          <use href="#prima-wordmark" color="var(--wordmark-ink)" />
+                        </svg>
+                        <span class="bt-chip" aria-hidden="true"></span>
+                      </div>
+                      <div class="bt-access-foot">
+                        <span>Master Brand · Physical Collateral</span>
+                        <span class="bt-core-pill"><i aria-hidden="true"></i>Prima Core</span>
+                      </div>
+                    </div>
+
+                    <div class="bt-light-surface-card">
+                      <div class="bt-light-head">
+                        <svg class="bt-light-logo" viewBox="0 0 1226 200" role="img" aria-label="PrimaCloud light surface web header">
+                          <use href="#cloud-arc-top" stroke="var(--cloud-blue)" />
+                          <use href="#cloud-arc-left" stroke="var(--cloud-blue)" />
+                          <use href="#cloud-arc-right" stroke="var(--cloud-cyan)" />
+                          <use href="#cloud-core-dot" fill="var(--core-on-light)" />
+                          <use href="#primacloud-wordmark" color="var(--spectrum-end)" />
+                        </svg>
+                        <span class="bt-light-cta">Book a demo</span>
+                      </div>
+                      <span class="bt-light-note">Light UI &amp; Documentation Lockup · AA Companion Core</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="s7-caption">Brand Touchpoints: Consistent presence across decks, print, and web</span>
+            </article>
+
+            <!-- Moment 4: Loader animations built from the Prima & PrimaCloud symbols (open, unboxed showcase) -->
+            <article class="s7-panel" data-moment="4" data-asset-slot="loader-animations">
 <div class="product-shot laptop-shot loader-shot"><div class="laptop-set"><div class="studio-image"></div><div class="launch-screen"><div class="loader-stage">
                 <!-- The two symbols share one persistent Core throughout the launch. -->
                 <div class="loader-item">
@@ -666,7 +795,8 @@
             <button type="button" class="s7-pill is-active" data-jump-moment="0">One Platform</button>
             <button type="button" class="s7-pill" data-jump-moment="1">Desktop</button>
             <button type="button" class="s7-pill" data-jump-moment="2">App Icon &amp; Favicon</button>
-            <button type="button" class="s7-pill" data-jump-moment="3">Loaders</button>
+            <button type="button" class="s7-pill" data-jump-moment="3">Brand Touchpoints</button>
+            <button type="button" class="s7-pill" data-jump-moment="4">Loaders</button>
           </div>
         </div>
       </div>
@@ -733,7 +863,7 @@
                     <span class="ccr-dot" id="ccr-dark-dot" aria-hidden="true"></span>
                     <div class="ccr-text">
                       <strong id="ccr-dark-title">Dark surfaces &amp; dark pills · #6FF24B</strong>
-                      <span id="ccr-dark-sub">11.2:1 contrast on Space Indigo #1D2659 — full Laser Green energy</span>
+                      <span id="ccr-dark-sub">9.8:1 contrast on Space Indigo #1D2659 — full Laser Green energy</span>
                     </div>
                   </div>
                   <div class="ccr-chip ccr-light" id="ccr-light">
@@ -941,6 +1071,7 @@
               </h2>
               <div class="s9-rule" aria-hidden="true"></div>
               <p class="s9-sub">Prima is the master brand. PrimaCloud is its cloud ERP product.</p>
+              <button type="button" class="compare-toggle s9-compare-btn" aria-haspopup="dialog">Compare Prima Neon vs. Carbon &amp; Signal</button>
             </div>
 
             <div class="s9-stage-card">
@@ -1050,8 +1181,8 @@
   </aside>
 
   <dialog id="palette-comparison" aria-labelledby="compare-title">
-    <div class="comparison-header"><h2 id="compare-title">Which direction should we develop?</h2><form method="dialog"><button>Close</button></form></div>
-    <p class="direction-note"><strong>We recommend Prima Neon.</strong> Its Space Indigo field and Laser Green Core connect the opening reveal to the workspace. Carbon &amp; Signal offers a non-blue matte obsidian alternative with Deep Teal and Signal Neon.</p>
+    <div class="comparison-header"><h2 id="compare-title">Prima Neon vs. Carbon &amp; Signal</h2><form method="dialog"><button>Close</button></form></div>
+    <p class="direction-note"><strong>Two finalist directions.</strong> <strong>Prima Neon</strong> keeps familiar indigo-blue tech heritage with a Space Indigo canvas and Laser Green Core. <strong>Carbon &amp; Signal</strong> breaks out of the sea of blue ERPs with matte obsidian, Deep Teal, and higher dark-surface mark contrast.</p>
     <div class="comparison-views" aria-label="Comparison preview">
       <button data-preview="desktop" aria-pressed="true">Desktop screen</button>
       <button data-preview="identity" aria-pressed="false">Brand reveal</button>
@@ -1084,6 +1215,6 @@
       <div class="viewer-canvas"><object id="viewer-art" type="image/svg+xml" tabindex="-1" aria-label="PrimaCloud desktop screen"></object></div>
     </div>
   </dialog>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

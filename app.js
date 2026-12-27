@@ -41,7 +41,7 @@
       script:
         "“PrimaCloud brings the Prima vision into business operations. It connects accounting, inventory, sales, procurement, HR, and manufacturing through one shared database.”",
       cue: "Use the Prima Core dot as the visual bridge into the approved PrimaCloud symbol.",
-      stops: [0.15, 0.52, 0.88],
+      stops: [0.08, 0.28, 0.72],
     },
     {
       id: 6,
@@ -56,8 +56,8 @@
       title: "Bring the identity into everyday use",
       script:
         "“The identity moves from the brand story into the places people use the product. Across the application, browser, and devices, PrimaCloud remains recognisable through its symbol, typography, and colour.”",
-      cue: "Pause on each moment: One Platform → Desktop → App Icon & Favicon → Loaders.",
-      stops: [0.12, 0.38, 0.64, 0.88],
+      cue: "Pause on each moment: One Platform → Desktop → App Icon & Favicon → Brand Touchpoints → Loaders.",
+      stops: [0.10, 0.30, 0.50, 0.70, 0.90],
     },
     {
       id: 8,
@@ -388,11 +388,11 @@
   }
 
   function updateScene5(el, p) {
-    // State 0 (p < 0.24): Prima turbine symbol centered with glowing Prima Core
-    // State 1 (.is-core, 0.24 <= p < 0.56): Prima arcs dissolve; single glowing Core holds center
-    // State 2 (.is-cloud, p >= 0.56): Glowing Core glides smoothly into PrimaCloud → arcs & wordmark bloom
-    el.classList.toggle("is-core", p >= 0.24 && p < 0.56);
-    el.classList.toggle("is-cloud", p >= 0.56);
+    // State 0 (p < 0.16): Prima turbine symbol centered with glowing Prima Core
+    // State 1 (.is-core, 0.16 <= p < 0.42): Prima arcs dissolve; single glowing Core holds center
+    // State 2 (.is-cloud, p >= 0.42): Glowing Core glides smoothly into PrimaCloud → arcs & wordmark bloom
+    el.classList.toggle("is-core", p >= 0.16 && p < 0.42);
+    el.classList.toggle("is-cloud", p >= 0.42);
   }
 
   const loaderButtons = document.querySelectorAll("[data-loader]");
@@ -406,10 +406,11 @@
 
   function updateScene7(p) {
     let m = 0;
-    if (p < 0.25) m = 0;
-    else if (p < 0.50) m = 1;
-    else if (p < 0.75) m = 2;
-    else m = 3;
+    if (p < 0.20) m = 0;
+    else if (p < 0.40) m = 1;
+    else if (p < 0.60) m = 2;
+    else if (p < 0.80) m = 3;
+    else m = 4;
 
     s7Panels.forEach((panel, i) => {
       panel.classList.toggle("is-active", i === m);
@@ -567,7 +568,7 @@
       stops: ["#6FF24B", "#7C93FF", "#4E63D9", "#1D2659"],
       coreRule: [
         "Dark surfaces & dark pills · #6FF24B",
-        "11.2:1 contrast on Space Indigo #1D2659 — full Laser Green energy",
+        "9.8:1 contrast on Space Indigo #1D2659 — full Laser Green energy",
         "White & light UI · #1E9E3E companion",
         "Steps to optical emerald on white (or seat #6FF24B in a dark badge)",
       ],
@@ -609,9 +610,9 @@
       stops: ["#CBFF4D", "#2DD4BF", "#0D9488", "#111315"],
       coreRule: [
         "Matte Obsidian surfaces · #CBFF4D",
-        "16.8:1 contrast — non-blue industrial precision",
-        "White & light UI · #16A34A companion",
-        "Steps to optical emerald on white (or dark-backed #CBFF4D pill)",
+        "15.9:1 contrast on Obsidian #111315 — non-blue industrial precision",
+        "White & light UI · #15803D companion",
+        "Steps to deep emerald on white (5.0:1 AA) or dark-backed #CBFF4D pill",
       ],
       webapp: {
         railWordmark: "#F5F5F2",
@@ -863,10 +864,12 @@
     card.append(sample, screen, palLayer, symLayer, shpLayer);
     comparison.querySelector(".comparison-grid").append(card);
   }
-  document.querySelector(".compare-toggle").addEventListener("click", () => {
-    comparison.showModal();
-    comparison.querySelectorAll("object:not([data])").forEach(screen => {
-      screen.data = mockScreenTabs[0].dataset.src;
+  document.querySelectorAll(".compare-toggle").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      comparison.showModal();
+      comparison.querySelectorAll("object:not([data])").forEach(screen => {
+        screen.data = mockScreenTabs[0].dataset.src;
+      });
     });
   });
   comparison.querySelectorAll("[data-preview]").forEach(button => {
