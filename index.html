@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Prima &amp; PrimaCloud — Brand Presentation</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='44' fill='%231D2659'/%3E%3Cg transform='translate(20 20) scale(0.8)'%3E%3Cpath d='M118 26A82 82 0 0 1 200 108H172A54 54 0 0 0 118 54V26Z' fill='%234E63D9'/%3E%3Cpath d='M174 118A82 82 0 0 1 92 200V172A54 54 0 0 0 146 118H174Z' fill='%237C93FF'/%3E%3Cpath d='M82 174A82 82 0 0 1 0 92H28A54 54 0 0 0 82 146V174Z' fill='%234E63D9'/%3E%3Cpath d='M26 82A82 82 0 0 1 108 0V28A54 54 0 0 0 54 82H26Z' fill='%237C93FF'/%3E%3Ccircle cx='100' cy='100' r='27' fill='%236FF24B'/%3E%3C/g%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 </head>
 <body data-theme="neon">
   <!-- Reusable exact SVG symbol & wordmark definitions (1:1 geometry from updated Prima.svg and PrimaCloud.svg) -->
@@ -503,7 +503,7 @@
 
             <!-- Moment 1: Desktop application mockup (rebranded real PrimaCloud screens) -->
             <article class="s7-panel" data-moment="1" data-asset-slot="desktop-mockup">
-              <div class="product-shot laptop-shot"><div class="laptop-set"><div class="studio-image"></div><div class="mock-desktop">
+              <div class="product-shot laptop-shot"><div class="laptop-set"><div class="studio-image"></div><div class="mock-desktop" data-ui-mode="light">
                 <div class="mock-desktop-bar">
                   <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                   <div class="mock-address">
@@ -522,17 +522,20 @@
                     id="mock-webapp-object"
                     class="mock-webapp-object"
                     type="image/svg+xml"
-                    data="webapp/Projects%20list.svg"
+                    data="webapp/neon/projects-light.svg"
                     aria-label="PrimaCloud Projects screen"
                   ></object>
                 </div>
               </div>
-              </div></div><div class="app-controls"><div class="mock-screen-tabs" role="tablist" aria-label="PrimaCloud application screens">
-                <button class="mock-screen-tab is-active" type="button" role="tab" aria-selected="true" data-src="webapp/Projects%20list.svg" data-url="app.primacloud.io/projects" data-label="PrimaCloud Projects screen">Projects</button>
-                <button class="mock-screen-tab" type="button" role="tab" aria-selected="false" data-src="webapp/Time%20%E2%80%93%20Week.svg" data-url="app.primacloud.io/time/week" data-label="PrimaCloud Time Week screen">Time · Week</button>
-                <button class="mock-screen-tab" type="button" role="tab" aria-selected="false" data-src="webapp/Budget.svg" data-url="app.primacloud.io/budget" data-label="PrimaCloud Budget screen">Budget</button>
-                <button class="mock-screen-tab" type="button" role="tab" aria-selected="false" data-src="webapp/Bookings.svg" data-url="app.primacloud.io/bookings" data-label="PrimaCloud Bookings screen">Bookings</button>
-                <button class="mock-screen-tab" type="button" role="tab" aria-selected="false" data-src="webapp/Time%20%E2%80%93%20Day.svg" data-url="app.primacloud.io/time/day" data-label="PrimaCloud Time Day screen">Time · Day</button>
+              </div></div><div class="app-controls"><div class="ui-mode-switch" role="group" aria-label="Application colour mode">
+                <button class="ui-mode-btn is-active" type="button" data-ui-mode="light" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span>Light</span></button>
+                <button class="ui-mode-btn" type="button" data-ui-mode="dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Dark</span></button>
+              </div><div class="mock-screen-tabs" role="tablist" aria-label="PrimaCloud application screens">
+                <button class="mock-screen-tab is-active" type="button" role="tab" aria-selected="true" data-screen="projects" data-url="app.primacloud.io/projects" data-label="PrimaCloud Projects screen">Projects</button>
+                <button class="mock-screen-tab" type="button" role="tab" aria-selected="false" data-screen="time-week" data-url="app.primacloud.io/time/week" data-label="PrimaCloud Time Week screen">Time · Week</button>
+                <button class="mock-screen-tab" type="button" role="tab" aria-selected="false" data-screen="budget" data-url="app.primacloud.io/budget" data-label="PrimaCloud Budget screen">Budget</button>
+                <button class="mock-screen-tab" type="button" role="tab" aria-selected="false" data-screen="bookings" data-url="app.primacloud.io/bookings" data-label="PrimaCloud Bookings screen">Bookings</button>
+                <button class="mock-screen-tab" type="button" role="tab" aria-selected="false" data-screen="time-day" data-url="app.primacloud.io/time/day" data-label="PrimaCloud Time Day screen">Time · Day</button>
               </div><button type="button" class="expand-app" id="expand-app" aria-haspopup="dialog"><span aria-hidden="true">⛶</span> View app fullscreen</button></div>
               
             </article>
@@ -1189,6 +1192,10 @@
       <button data-preview="palette" aria-pressed="false">Colour palette</button>
       <button data-preview="symbols" aria-pressed="false">Symbols on colour</button>
       <button data-preview="shapes" aria-pressed="false">Brand shapes</button>
+      <div class="ui-mode-switch ui-mode-switch--compact" role="group" aria-label="Desktop preview colour mode">
+        <button class="ui-mode-btn is-active" type="button" data-ui-mode="light" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span>Light</span></button>
+        <button class="ui-mode-btn" type="button" data-ui-mode="dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Dark</span></button>
+      </div>
     </div>
     <div class="comparison-grid" data-preview="desktop"></div>
   </dialog>
@@ -1204,10 +1211,14 @@
       <span class="sample-footer"><strong></strong><span class="sample-action">Apply palette</span></span>
     </button>
   </template>
-  <dialog id="app-viewer" aria-label="PrimaCloud desktop preview">
+  <dialog id="app-viewer" data-ui-mode="light" aria-label="PrimaCloud desktop preview">
     <div class="viewer-shell">
       <header class="viewer-bar">
         <strong>PrimaCloud</strong>
+        <div class="ui-mode-switch ui-mode-switch--compact" role="group" aria-label="Application colour mode">
+          <button class="ui-mode-btn is-active" type="button" data-ui-mode="light" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span>Light</span></button>
+          <button class="ui-mode-btn" type="button" data-ui-mode="dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Dark</span></button>
+        </div>
         <label>Screen <select id="viewer-screen"></select></label>
         <label>Palette <select id="viewer-theme"></select></label>
         <button type="button" id="close-viewer">Close preview</button>
@@ -1215,6 +1226,6 @@
       <div class="viewer-canvas"><object id="viewer-art" type="image/svg+xml" tabindex="-1" aria-label="PrimaCloud desktop screen"></object></div>
     </div>
   </dialog>
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

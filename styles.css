@@ -4061,3 +4061,188 @@ body[data-theme="carbon"] .bt-keynote-card {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Light / Dark UI Mode Switcher & ERP Browser Chrome (matched to video)
+   ========================================================================== */
+.ui-mode-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--line-strong);
+}
+
+.ui-mode-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-muted);
+  font: 600 0.78rem/1 Gilroy, sans-serif;
+  cursor: pointer;
+  transition: background 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+
+.ui-mode-btn svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.ui-mode-btn:hover {
+  color: var(--white);
+}
+
+.ui-mode-btn.is-active {
+  background: var(--white);
+  color: var(--navy);
+}
+
+.ui-mode-switch--compact {
+  margin-left: auto;
+}
+
+.viewer-bar .ui-mode-btn {
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-muted);
+}
+
+.viewer-bar .ui-mode-btn:hover {
+  color: var(--white);
+}
+
+.viewer-bar .ui-mode-btn.is-active {
+  background: var(--white);
+  color: var(--navy);
+}
+
+.viewer-canvas {
+  overflow: hidden;
+  padding: 16px 24px;
+}
+
+.viewer-canvas object {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+}
+
+#palette-comparison .ui-mode-switch--compact {
+  margin-left: auto;
+}
+
+#palette-comparison .comparison-views .ui-mode-btn {
+  padding: 5px 11px;
+  border: 0;
+}
+
+#palette-comparison .comparison-views .ui-mode-btn.is-active {
+  background: var(--white);
+  color: var(--navy);
+}
+
+/* Video-exact ERP browser chrome per Brand Theme x Light/Dark UI mode */
+.mock-desktop[data-ui-mode="light"] {
+  --ui-surface: #F9FAFF;
+  --ui-bar: #F1F4FF;
+  --ui-url: #FFFFFF;
+  --ui-border: #E6EAF7;
+  --ui-ink: #161C3D;
+  --ui-muted: #5E6686;
+  --ui-tag: #1E9E3E;
+}
+
+.mock-desktop[data-ui-mode="dark"] {
+  --ui-surface: #07090F;
+  --ui-bar: #0E121C;
+  --ui-url: #07090F;
+  --ui-border: #1B212E;
+  --ui-ink: #E8EBF2;
+  --ui-muted: #8F97A9;
+  --ui-tag: #6FF24B;
+}
+
+body[data-theme="carbon"] .mock-desktop[data-ui-mode="light"] {
+  --ui-surface: #F5F5F2;
+  --ui-bar: #EFEFEA;
+  --ui-url: #FFFFFF;
+  --ui-border: #E4E6E0;
+  --ui-ink: #10201D;
+  --ui-muted: #626D6A;
+  --ui-tag: #0D9488;
+}
+
+body[data-theme="carbon"] .mock-desktop[data-ui-mode="dark"] {
+  --ui-surface: #0B1412;
+  --ui-bar: #13201D;
+  --ui-url: #0B1412;
+  --ui-border: #21302C;
+  --ui-ink: #E8EFED;
+  --ui-muted: #8FA09A;
+  --ui-tag: #CBFF4D;
+}
+
+.mock-desktop[data-ui-mode] {
+  background: var(--ui-surface);
+  transition: background 240ms var(--ease-out);
+}
+
+.mock-desktop[data-ui-mode] .mock-desktop-bar {
+  background: var(--ui-bar);
+  border-bottom: 1px solid var(--ui-border);
+  transition: background 240ms var(--ease-out), border-color 240ms var(--ease-out);
+}
+
+.mock-desktop[data-ui-mode="light"] .mock-dots i {
+  background: rgba(22, 28, 61, 0.22);
+}
+
+.mock-desktop[data-ui-mode="dark"] .mock-dots i {
+  background: rgba(232, 235, 242, 0.24);
+}
+
+.mock-desktop[data-ui-mode] .mock-address {
+  background: var(--ui-url);
+  border: 1px solid var(--ui-border);
+  color: var(--ui-muted);
+}
+
+.mock-desktop[data-ui-mode] .mock-bar-tag {
+  color: var(--ui-tag);
+}
+
+.laptop-set .mock-desktop[data-ui-mode] .mock-webapp-stage {
+  background: var(--ui-surface);
+}
+
+#app-viewer[data-ui-mode="light"] .viewer-canvas {
+  background: #F1F4FF;
+}
+
+body[data-theme="carbon"] #app-viewer[data-ui-mode="light"] .viewer-canvas {
+  background: #EFEFEA;
+}
+
+#app-viewer[data-ui-mode="dark"] .viewer-canvas {
+  background: #07090F;
+}
+
+body[data-theme="carbon"] #app-viewer[data-ui-mode="dark"] .viewer-canvas {
+  background: #0B1412;
+}

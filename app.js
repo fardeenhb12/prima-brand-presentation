@@ -496,25 +496,43 @@
     setShapesMotion(currentIdx === 7 && s8ActiveMoment === 2);
   }
 
-  // Interactive Scene 7 desktop webapp screen switcher
+  // Interactive Scene 7 desktop webapp screen & Light/Dark UI mode switcher
+  const mockDesktop = document.querySelector(".mock-desktop");
   const mockWebappObj = document.getElementById("mock-webapp-object");
   const mockAddressUrl = document.getElementById("mock-address-url");
   const mockScreenTabs = Array.from(document.querySelectorAll(".mock-screen-tab"));
+  const uiModeBtns = Array.from(document.querySelectorAll(".ui-mode-btn"));
+  let activeScreen = "projects";
+  let uiMode = "light";
+
+  function webappSrc(themeKey, screenKey = activeScreen, mode = uiMode) {
+    const folder = themeKey === "carbon" ? "carbon" : "neon";
+    return `webapp/${folder}/${screenKey}-${mode}.svg`;
+  }
+
+  function updateDesktopScreen() {
+    const themeKey = document.body.dataset.theme || "neon";
+    const tab = mockScreenTabs.find((t) => t.dataset.screen === activeScreen) || mockScreenTabs[0];
+    if (!tab) return;
+    const src = webappSrc(themeKey, activeScreen, uiMode);
+    if (mockWebappObj) {
+      if (mockWebappObj.getAttribute("data") !== src) mockWebappObj.setAttribute("data", src);
+      if (tab.dataset.label) mockWebappObj.setAttribute("aria-label", `${tab.dataset.label} (${uiMode} mode)`);
+    }
+    if (tab.dataset.url && mockAddressUrl) mockAddressUrl.textContent = tab.dataset.url;
+  }
 
   if (mockWebappObj && mockScreenTabs.length) {
     mockScreenTabs.forEach((tab) => {
       tab.addEventListener("click", () => {
-        const src = tab.getAttribute("data-src");
-        const url = tab.getAttribute("data-url");
-        const label = tab.getAttribute("data-label");
-        if (src) mockWebappObj.setAttribute("data", src);
-        if (label) mockWebappObj.setAttribute("aria-label", label);
-        if (url && mockAddressUrl) mockAddressUrl.textContent = url;
+        activeScreen = tab.dataset.screen || "projects";
         mockScreenTabs.forEach((t) => {
           const active = t === tab;
           t.classList.toggle("is-active", active);
           t.setAttribute("aria-selected", active ? "true" : "false");
         });
+        updateDesktopScreen();
+        if (viewer && viewer.open) syncViewerScreen();
       });
     });
   }
@@ -658,10 +676,13 @@
   themeBtns.forEach(button => themeSelect.add(new Option(button.textContent.trim(), button.dataset.themeChoice)));
 
   function syncViewerScreen() {
-    const tab = mockScreenTabs.find(tab => tab.classList.contains("is-active"));
+    const themeKey = document.body.dataset.theme || "neon";
+    const tab = mockScreenTabs.find((t) => t.dataset.screen === activeScreen) || mockScreenTabs[0];
     screenSelect.value = mockScreenTabs.indexOf(tab);
-    viewerArt.setAttribute("data", tab.dataset.src);
-    viewerArt.setAttribute("aria-label", tab.dataset.label);
+    const src = webappSrc(themeKey, activeScreen, uiMode);
+    if (viewerArt.getAttribute("data") !== src) viewerArt.setAttribute("data", src);
+    viewerArt.setAttribute("aria-label", `${tab.dataset.label} (${uiMode} mode)`);
+    viewer.dataset.uiMode = uiMode;
   }
 
   document.querySelector("#expand-app").addEventListener("click", () => {
@@ -678,102 +699,62 @@
     syncViewerScreen();
   });
   themeSelect.addEventListener("change", () => applyTheme(themeSelect.value));
-  viewerArt.addEventListener("load", () => themeWebappSvg(document.body.dataset.theme, viewerArt));
+
+  const UI_SURFACE = {
+    neon: { light: "#F9FAFF", dark: "#07090F" },
+    carbon: { light: "#F5F5F2", dark: "#0B1412" },
+  };
 
   function fitLaptopScreen() {
     const svg = mockWebappObj.contentDocument?.documentElement;
     const width = mockWebappObj.clientWidth;
     if (!svg?.viewBox || !width || !mockWebappObj.clientHeight) return;
+    const themeKey = document.body.dataset.theme === "carbon" ? "carbon" : "neon";
+    const surfaceBg = UI_SURFACE[themeKey][uiMode] || "#F9FAFF";
     const sourceWidth = Number(svg.getAttribute("width"));
     const sourceHeight = Number(svg.getAttribute("height"));
-    const height = Math.max(sourceHeight, sourceWidth * mockWebappObj.clientHeight / width);
-    const artwork = svg.querySelector("g[clip-path]");
-    const rail = artwork?.querySelector('path[d^="M0 0H232V"][fill="#090E3E"]');
-    if (!rail) return;
-
+    if (!sourceWidth || !sourceHeight) return;
+    const height = Math.max(sourceHeight, (sourceWidth * mockWebappObj.clientHeight) / width);
     svg.setAttribute("viewBox", `0 0 ${sourceWidth} ${height}`);
     svg.setAttribute("preserveAspectRatio", "xMinYMin meet");
-    svg.style.background = "white";
+    svg.style.background = surfaceBg;
     svg.querySelector("clipPath[id^='clip0_'] rect")?.setAttribute("height", height);
-    rail.setAttribute("transform", `scale(1 ${height / sourceHeight})`);
-
-    // Keep the account controls at the foot of the taller canvas.
-    let footer = artwork.querySelector(".laptop-account");
-    if (!footer) {
-      const items = [...artwork.children].filter(el => {
-        if (!el.getBBox || el.matches("mask,defs,clipPath")) return false;
-        const box = el.getBBox();
-        return box.width > 0 && box.x < 232 && box.x + box.width <= 233 &&
-          box.y >= sourceHeight - 52 && box.y < sourceHeight;
-      });
-      footer = svg.ownerDocument.createElementNS(svg.namespaceURI, "g");
-      footer.classList.add("laptop-account");
-      artwork.append(footer);
-      footer.append(...items);
+    const artwork = svg.querySelector("g[clip-path]");
+    const rail = artwork?.querySelector('path[d^="M0 0H232V"]');
+    if (rail && height > sourceHeight) {
+      rail.setAttribute("transform", `scale(1 ${height / sourceHeight})`);
     }
-    footer.setAttribute("transform", `translate(0 ${height - sourceHeight})`);
   }
   new ResizeObserver(fitLaptopScreen).observe(mockWebappObj);
 
-  function themeWebappSvg(themeKey, object = mockWebappObj) {
-    if (!mockWebappObj) return;
-    const w = (THEMES[themeKey] || THEMES.neon).webapp;
-    let svgDoc;
-    try {
-      svgDoc = object.contentDocument;
-    } catch (_) {
-      return;
-    }
-    if (!svgDoc || !svgDoc.documentElement) return;
-    let styleEl = svgDoc.getElementById("theme-override");
-    if (!styleEl) {
-      styleEl = svgDoc.createElementNS("http://www.w3.org/2000/svg", "style");
-      styleEl.id = "theme-override";
-      svgDoc.documentElement.appendChild(styleEl);
-    }
-    if (object === mockWebappObj) fitLaptopScreen();
-    const logo = svgDoc.getElementById("primacloud-logo");
-    logo?.setAttribute("transform", "translate(13, 8) scale(.132)");
-    styleEl.textContent = `
-      #primacloud-logo path[fill="white"] { fill: ${w.railWordmark}; }
-      text[x="44.0"][fill="#FFFFFF"] { fill: ${w.accountInk}; }
-      [fill="#DCE3F2"] { fill: ${w.divider}; }
-      [stroke="#DCE3F2"] { stroke: ${w.divider}; }
-      [fill="#F4F6FA"], [fill="#F7F7F8"] { fill: ${w.sectionFill}; }
-      [fill="#5E678A"] { fill: ${w.mutedText}; }
-      [stroke="#5E678A"] { stroke: ${w.mutedText}; }
-      [fill="#3A4369"] { fill: ${w.bodyText}; }
-      [stroke="#3A4369"] { stroke: ${w.bodyText}; }
-      [fill="#090E3E"] { fill: ${w.ink}; }
-      [stroke="#090E3E"] { stroke: ${w.ink}; }
-      path[d^="M0 0H232V"][fill="#090E3E"] { fill: ${w.sidebarBg}; }
-      [fill="#19225C"] { fill: ${w.sidebarLine}; }
-      [fill="#121A54"] { fill: ${w.inputBg}; }
-      [fill="#242E6E"] { fill: ${w.inputBorder}; }
-      [fill="#1A2B6E"] { fill: ${w.activePill}; }
-      rect[fill="#CBFF4D"] { fill: ${w.core}; }
-      [stroke="#53CCF2"] { stroke: ${w.accentCyan}; }
-      [fill="#2E6BE0"] { fill: ${w.primary}; }
-      [fill="#1E2B6D"] { fill: ${w.blockSecondary}; }
-      [fill="#1F8A4C"] { fill: ${w.blockTertiary}; }
-      #primacloud-logo path[stroke="#1B7BFF"] { stroke: ${w.railLogoBlue}; }
-      #primacloud-logo path[stroke="#00D8FF"] { stroke: ${w.logoCyan}; }
-      #primacloud-logo circle[fill="#CBFF4D"] { fill: ${w.core}; }
-      stop[stop-color="#1B7BFF"] { stop-color: ${w.logoPrimary}; }
-      stop[stop-color="#00D8FF"] { stop-color: ${w.logoCyan}; }
-      [stroke="#8A99C4"] { stroke: ${w.sidebarIcon}; }
-      [stroke="#9AA6CC"] { stroke: ${w.sidebarMuted}; }
-      [fill="#9AA6CC"] { fill: ${w.sidebarMuted}; }
-      [fill="#CBD4EC"] { fill: ${w.sidebarLabel}; }
-      [fill="#EAF0FA"] { fill: ${w.chipBg}; }
-    `;
+  if (mockWebappObj) {
+    mockWebappObj.addEventListener("load", fitLaptopScreen);
   }
 
-  if (mockWebappObj) {
-    mockWebappObj.addEventListener("load", () => {
-      themeWebappSvg(document.body.dataset.theme || "neon");
+  function syncComparisonScreens() {
+    comparison.querySelectorAll("object[data-palette]").forEach((screen) => {
+      const next = webappSrc(screen.dataset.palette, "projects", uiMode);
+      if (screen.getAttribute("data") !== next) screen.setAttribute("data", next);
     });
   }
+
+  function applyUiMode(mode) {
+    uiMode = mode === "dark" ? "dark" : "light";
+    if (mockDesktop) mockDesktop.dataset.uiMode = uiMode;
+    if (viewer) viewer.dataset.uiMode = uiMode;
+    uiModeBtns.forEach((btn) => {
+      const active = btn.dataset.uiMode === uiMode;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    updateDesktopScreen();
+    if (viewer && viewer.open) syncViewerScreen();
+    if (comparison && comparison.open) syncComparisonScreens();
+  }
+
+  uiModeBtns.forEach((btn) => {
+    btn.addEventListener("click", () => applyUiMode(btn.dataset.uiMode));
+  });
 
   const comparison = document.querySelector("#palette-comparison");
   for (const button of themeBtns) {
@@ -794,9 +775,9 @@
     card.className = "direction-card";
     const screen = document.createElement("object");
     screen.type = "image/svg+xml";
+    screen.dataset.palette = key;
     screen.tabIndex = -1;
     screen.setAttribute("aria-hidden", "true");
-    screen.addEventListener("load", () => themeWebappSvg(key, screen));
 
     // Colour palette comparison layer
     const palLayer = document.createElement("div");
@@ -867,9 +848,7 @@
   document.querySelectorAll(".compare-toggle").forEach((trigger) => {
     trigger.addEventListener("click", () => {
       comparison.showModal();
-      comparison.querySelectorAll("object:not([data])").forEach(screen => {
-        screen.data = mockScreenTabs[0].dataset.src;
-      });
+      syncComparisonScreens();
     });
   });
   comparison.querySelectorAll("[data-preview]").forEach(button => {
@@ -917,14 +896,14 @@
       btn.setAttribute("aria-pressed", active ? "true" : "false");
     });
 
-    themeWebappSvg(key);
+    updateDesktopScreen();
     for (const sample of comparison.querySelectorAll(".palette-sample")) {
       const selected = sample.dataset.palette === key;
       sample.setAttribute("aria-pressed", selected);
       sample.querySelector(".sample-action").textContent = selected ? "Selected" : "Apply palette";
     }
     themeSelect.value = key;
-    if (viewer.open) themeWebappSvg(key, viewerArt);
+    if (viewer.open) syncViewerScreen();
 
 
   }
@@ -944,6 +923,7 @@
   });
 
   applyTheme(params.get("theme") || "neon");
+  applyUiMode(params.get("mode") || "light");
 
   updateHUD(0);
   render();
